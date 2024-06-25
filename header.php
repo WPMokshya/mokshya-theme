@@ -9,6 +9,11 @@
 <header>
     <h1><?php bloginfo('name')?></h1>
     <p><?php bloginfo('description')?></p>
+    <?php if (is_active_sidebar('header-sidebar')): ?>
+        <?php dynamic_sidebar('header-sidebar'); ?>
+        <?php else: ?>
+            <p><?php _e('No widgets added yet, please add some widgets','my-theme') ?></p>
+        <?php endif;?>
     <nav>
         <?php
             wp_nav_menu(array(
