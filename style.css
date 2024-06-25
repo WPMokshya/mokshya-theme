@@ -11,5 +11,29 @@ Text Domain: my-theme
 */
 
 body {
-  background-color: aqua;
+  background-color: #fff;
+}
+
+header {
+  width: 1440px;
+  margin: auto;
+}
+
+main {
+  display: flex;
+  width: 1440px;
+  margin: auto;
+}
+
+.primary {
+  width: 78%;
+}
+
+.secondary {
+  width: 20%;
+}
+
+footer {
+  width: 1440px;
+  margin: auto;
 }
