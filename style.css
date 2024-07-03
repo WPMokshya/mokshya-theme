@@ -7,17 +7,72 @@ Descriptio: Free lightweight theme.
 Version: TBD
 */
 header {
-  width: 1440px;
   margin: auto;
 }
 
+.mokshya-header-main .mokshya-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1440px;
+  margin: auto;
+  padding: 10px;
+}
+
+.mokshya-header-nav {
+  background: black;
+}
+.mokshya-header-nav .mokshya-container {
+  max-width: 1440px;
+  margin: auto;
+  position: relative;
+}
+.mokshya-header-nav .mokshya-container ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+.mokshya-header-nav .mokshya-container ul li {
+  padding: 10px;
+}
+.mokshya-header-nav .mokshya-container a {
+  color: #fff;
+  text-decoration: none;
+}
+.mokshya-header-nav .mobile-nav {
+  color: #fff;
+  display: none;
+}
+.mokshya-header-nav .toggled {
+  flex-direction: column;
+  display: block;
+  position: absolute;
+  top: 100%;
+  background: #000;
+  width: 100%;
+}
+.mokshya-header-nav .toggled ul {
+  flex-direction: column;
+}
+
+@media screen and (max-width: 768px) {
+  .mokshya-header-main .mokshya-container {
+    flex-direction: column;
+  }
+  .mokshya-header-nav nav {
+    display: none;
+  }
+  .mokshya-header-nav .mobile-nav {
+    display: block;
+  }
+}
 body {
   background-color: #fff;
 }
 
 main {
   display: flex;
-  width: 1440px;
+  max-width: 1440px;
   margin: auto;
 }
 
@@ -30,6 +85,10 @@ main {
 }
 
 footer {
-  width: 1440px;
+  background: #000;
+  color: #fff;
+}
+footer .container {
+  max-width: 1440px;
   margin: auto;
 }

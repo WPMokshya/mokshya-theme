@@ -22,3 +22,11 @@ function my_custom_theme_styles() {
 add_action('wp_enqueue_scripts', 'my_custom_theme_styles');
 
 require_once (get_template_directory()."/widgets/widgets.php");
+
+wp_enqueue_scripts('main',get_template_directory()."/assets/js/main.js",array(),'1.0.0',true);
+
+function theme_enqueue_scripts() {
+    // Enqueue your script here
+    wp_enqueue_script('custom-script', get_template_directory_uri() . '/assets/js/main.js', array(), '1.0', true);
+}
+add_action('wp_enqueue_scripts', 'theme_enqueue_scripts');

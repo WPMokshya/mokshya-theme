@@ -1,4 +1,73 @@
 header {
-  width: 1440px;
   margin: auto;
+}
+
+.mokshya-header-main {
+  .mokshya-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1440px;
+    margin: auto;
+    padding: 10px;
+  }
+}
+
+.mokshya-header-nav {
+  background: black;
+
+  .mokshya-container {
+    max-width: 1440px;
+    margin: auto;
+    position: relative;
+
+    ul {
+      display: flex;
+      margin: 0;
+      padding: 0;
+
+      li {
+        padding: 10px;
+      }
+    }
+
+    a {
+      color: #fff;
+      text-decoration: none;
+    }
+  }
+
+  .mobile-nav {
+    color: #fff;
+    display: none;
+  }
+  .toggled {
+    flex-direction: column;
+    display: block;
+    position: absolute;
+    top: 100%;
+    background: #000;
+    width: 100%;
+
+    ul {
+      flex-direction: column;
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .mokshya-header-main {
+    .mokshya-container {
+      flex-direction: column;
+    }
+  }
+  .mokshya-header-nav {
+    nav {
+      display: none;
+    }
+
+    .mobile-nav {
+      display: block;
+    }
+  }
 }
