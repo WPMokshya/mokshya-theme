@@ -8,4 +8,9 @@ function compileSass() {
     .pipe(gulp.dest("./"));
 }
 
+function watchSass() {
+  gulp.watch("./assets/scss/**/*.scss", compileSass);
+}
+
 gulp.task("sass", compileSass);
+gulp.task("watch", watchSass);
