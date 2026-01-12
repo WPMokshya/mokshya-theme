@@ -11,7 +11,7 @@
 <header>
     <div class="mokshya-top-bar"></div>
     <div class="mokshya-header"> <div class="mokshya-header-main"> 
-        <div class="mokshya-container"><class class="branding"> <h1><?php bloginfo('name')?></h1>
+        <div class="mokshya-container <?php echo esc_attr( get_theme_mod('mokshya_header_layout', 'layout-1') ); ?>"><class class="branding"> <h1><?php bloginfo('name')?></h1>
         <p><?php bloginfo('description')?></p></class>
    
          <?php if (is_active_sidebar('header-sidebar')) : ?>
