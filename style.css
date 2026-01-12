@@ -19,6 +19,16 @@ header {
   padding: 10px;
 }
 
+.mokshya-container.layout-1 {
+}
+
+.mokshya-container.layout-2 {
+  flex-direction: column;
+}
+
+.mokshya-container.layout-3 {
+  flex-direction: row-reverse;
+}
 .mokshya-header-nav {
   background: black;
 }
