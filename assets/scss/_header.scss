@@ -2,6 +2,204 @@ header {
   margin: auto;
 }
 
+// Layout 1 - Logo Left, Menu Right (Default)
+.mokshya-header-layout-1 {
+  .mokshya-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1440px;
+    margin: auto;
+    padding: 20px;
+  }
+
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .header-left {
+    flex: 0 0 auto;
+  }
+
+  .header-right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+
+    nav {
+      ul {
+        display: flex;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+          padding: 10px 15px;
+
+          a {
+            text-decoration: none;
+            color: #333;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Layout 2 - Logo Center, Menu Center Below
+.mokshya-header-layout-2 {
+  .mokshya-container {
+    max-width: 1440px;
+    margin: auto;
+    padding: 20px;
+  }
+
+  .header-top {
+    text-align: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .header-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .header-bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 0;
+
+    nav {
+      flex: 0 1 auto;
+      
+      ul {
+        display: flex;
+        justify-content: center;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+          padding: 10px 15px;
+
+          a {
+            text-decoration: none;
+            color: #333;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Layout 3 - Logo Right, Menu Left
+.mokshya-header-layout-3 {
+  .mokshya-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1440px;
+    margin: auto;
+    padding: 20px;
+  }
+
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .header-left {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    nav {
+      ul {
+        display: flex;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+          padding: 10px 15px;
+
+          a {
+            text-decoration: none;
+            color: #333;
+          }
+        }
+      }
+    }
+  }
+
+  .header-right {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+}
+
+// Mobile Navigation Toggle
+.mobile-nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  font-size: 24px;
+}
+
+// Responsive Styles
+@media screen and (max-width: 768px) {
+  .mokshya-header-layout-1,
+  .mokshya-header-layout-2,
+  .mokshya-header-layout-3 {
+    .header-row {
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .header-left,
+    .header-right {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .header-bottom {
+      flex-direction: column;
+    }
+
+    nav {
+      ul {
+        flex-direction: column;
+        text-align: center;
+
+        li {
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  .mobile-nav-toggle {
+    display: block;
+  }
+}
+
+// Legacy styles (keeping for compatibility)
 .mokshya-header-main {
   .mokshya-container {
     display: flex;

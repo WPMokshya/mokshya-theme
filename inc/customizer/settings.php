@@ -151,6 +151,18 @@ function mokshya_customize_register($wp_customize) {
         'type'    => 'checkbox',
     ));
     
+    // Header Background Color
+    $wp_customize->add_setting('mokshya_header_background_color', array(
+        'default'           => '#ffffff',
+        'sanitize_callback' => 'sanitize_hex_color',
+        'transport'         => 'postMessage',
+    ));
+    
+    $wp_customize->add_control(new WP_Customize_Color_Control($wp_customize, 'mokshya_header_background_color', array(
+        'label'   => __('Header Background Color', 'mokshya'),
+        'section' => 'mokshya_header_settings',
+    )));
+    
     /**
      * Color Settings
      */
