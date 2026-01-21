@@ -251,3 +251,18 @@ function mokshya_optimize_wordpress() {
     remove_action('wp_print_styles', 'print_emoji_styles');
 }
 add_action('init', 'mokshya_optimize_wordpress');
+
+/**
+ * Add custom CSS for customizer settings
+ */
+function mokshya_customizer_css() {
+    $header_bg_color = get_theme_mod('mokshya_header_background_color', '#ffffff');
+    ?>
+    <style type="text/css">
+        .mokshya-header {
+            background-color: <?php echo esc_attr($header_bg_color); ?>;
+        }
+    </style>
+    <?php
+}
+add_action('wp_head', 'mokshya_customizer_css');

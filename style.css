@@ -6,10 +6,179 @@ Author URI: https://sakarshrestha.com.np/
 Descriptio: Free lightweight theme.
 Version: TBD
 */
+
+body{
+  padding: 0;
+  padding: 0;
+}
+
 header {
   margin: auto;
 }
 
+.mokshya-header-layout-1 .mokshya-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1440px;
+  margin: auto;
+  padding: 20px;
+}
+.mokshya-header-layout-1 .header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.mokshya-header-layout-1 .header-left {
+  flex: 0 0 auto;
+}
+.mokshya-header-layout-1 .header-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+}
+.mokshya-header-layout-1 .header-right nav ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mokshya-header-layout-1 .header-right nav ul li {
+  padding: 10px 15px;
+}
+.mokshya-header-layout-1 .header-right nav ul li a {
+  text-decoration: none;
+  color: #333;
+}
+
+.mokshya-header-layout-2 .mokshya-container {
+  max-width: 1440px;
+  margin: auto;
+  padding: 20px;
+}
+.mokshya-header-layout-2 .header-top {
+  text-align: center;
+  padding: 20px 0;
+  border-bottom: 1px solid #eee;
+}
+.mokshya-header-layout-2 .header-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.mokshya-header-layout-2 .header-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 0;
+}
+.mokshya-header-layout-2 .header-bottom nav {
+  flex: 0 1 auto;
+}
+.mokshya-header-layout-2 .header-bottom nav ul {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mokshya-header-layout-2 .header-bottom nav ul li {
+  padding: 10px 15px;
+}
+.mokshya-header-layout-2 .header-bottom nav ul li a {
+  text-decoration: none;
+  color: #333;
+}
+
+.mokshya-header-layout-3 .mokshya-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1440px;
+  margin: auto;
+  padding: 20px;
+}
+.mokshya-header-layout-3 .header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.mokshya-header-layout-3 .header-left {
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+.mokshya-header-layout-3 .header-left nav ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mokshya-header-layout-3 .header-left nav ul li {
+  padding: 10px 15px;
+}
+.mokshya-header-layout-3 .header-left nav ul li a {
+  text-decoration: none;
+  color: #333;
+}
+.mokshya-header-layout-3 .header-right {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.mobile-nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  font-size: 24px;
+}
+
+@media screen and (max-width: 768px) {
+  .mokshya-header-layout-1 .header-row,
+  .mokshya-header-layout-2 .header-row,
+  .mokshya-header-layout-3 .header-row {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .mokshya-header-layout-1 .header-left,
+  .mokshya-header-layout-1 .header-right,
+  .mokshya-header-layout-2 .header-left,
+  .mokshya-header-layout-2 .header-right,
+  .mokshya-header-layout-3 .header-left,
+  .mokshya-header-layout-3 .header-right {
+    width: 100%;
+    justify-content: center;
+  }
+  .mokshya-header-layout-1 .header-bottom,
+  .mokshya-header-layout-2 .header-bottom,
+  .mokshya-header-layout-3 .header-bottom {
+    flex-direction: column;
+  }
+  .mokshya-header-layout-1 nav ul,
+  .mokshya-header-layout-2 nav ul,
+  .mokshya-header-layout-3 nav ul {
+    flex-direction: column;
+    text-align: center;
+  }
+  .mokshya-header-layout-1 nav ul li,
+  .mokshya-header-layout-2 nav ul li,
+  .mokshya-header-layout-3 nav ul li {
+    width: 100%;
+  }
+  .mobile-nav-toggle {
+    display: block;
+  }
+}
 .mokshya-header-main .mokshya-container {
   display: flex;
   justify-content: space-between;
@@ -19,16 +188,6 @@ header {
   padding: 10px;
 }
 
-.mokshya-container.layout-1 {
-}
-
-.mokshya-container.layout-2 {
-  flex-direction: column;
-}
-
-.mokshya-container.layout-3 {
-  flex-direction: row-reverse;
-}
 .mokshya-header-nav {
   background: black;
 }
