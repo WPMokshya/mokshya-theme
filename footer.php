@@ -1,6 +1,4 @@
-<footer>
-    <div class="container"> <p>&copy; <?php echo date('Y'); bloginfo('name');?></p></div>
-</footer>
+<?php mokshya_display_footer(); ?>
 <?php wp_footer(); ?>
 </body>
 </html>

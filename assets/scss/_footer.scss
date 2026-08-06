@@ -1,9 +1,84 @@
-footer {
-  background: #000;
-  color: #fff;
+.site-footer {
+  background: var(--footer-bg, #23282d);
+  color: #ccc;
 
-  .container {
+  a {
+    color: #ccc;
+    text-decoration: none;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+
+  .mokshya-container {
     max-width: 1440px;
     margin: auto;
+    padding: 0 20px;
+  }
+}
+
+// Shared widget area styles
+.footer-widgets {
+  padding: 60px 0 40px;
+}
+
+.footer-widget-area {
+  display: grid;
+  gap: 40px;
+}
+
+.footer-widget-column {
+  .widget-title {
+    color: #fff;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+// Footer bottom bar
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px 0;
+
+  .footer-bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .copyright {
+    font-size: 0.875rem;
+  }
+}
+
+.footer-widget-area {
+  &.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+  &.grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+  &.grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+// Responsive
+@media screen and (max-width: 1024px) {
+  .footer-widget-area.grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .footer-widget-area {
+    grid-template-columns: 1fr !important;
+  }
+
+  .footer-bottom {
+    .footer-bottom-content {
+      flex-direction: column;
+      text-align: center;
+    }
   }
 }
