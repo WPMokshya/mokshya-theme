@@ -227,6 +227,7 @@ require_once MOKSHYA_THEME_DIR . '/inc/hooks.php';
 require_once MOKSHYA_THEME_DIR . '/inc/customizer/sanitization.php';
 require_once MOKSHYA_THEME_DIR . '/inc/customizer/settings.php';
 require_once MOKSHYA_THEME_DIR . '/widgets/widgets.php';
+require_once MOKSHYA_THEME_DIR . '/inc/customizer.php';
 
 // Include WooCommerce integration if WooCommerce is active
 if (class_exists('WooCommerce')) {
@@ -266,3 +267,10 @@ function mokshya_customizer_css() {
     <?php
 }
 add_action('wp_head', 'mokshya_customizer_css');
+
+function themename_hero_assets() {
+    if ( is_front_page() && get_theme_mod( 'hero_enable', true ) ) {
+        wp_enqueue_style( 'themename-hero', get_template_directory_uri() . '/assets/css/hero-banner.css' );
+    }
+}
+add_action( 'wp_enqueue_scripts', 'themename_hero_assets' );
