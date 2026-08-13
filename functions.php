@@ -128,7 +128,7 @@ add_action('widgets_init', 'mokshya_widgets_init');
  */
 function mokshya_enqueue_scripts() {
     // Main Stylesheet
-    wp_enqueue_style('mokshya-style', get_stylesheet_uri(), array(), MOKSHYA_VERSION);
+    wp_enqueue_style('mokshya-style', get_stylesheet_uri(), array(), filemtime(get_stylesheet_directory() . '/style.css'));
     
     // Google Fonts
     $body_font = get_theme_mod('mokshya_body_font_family', 'Roboto');
