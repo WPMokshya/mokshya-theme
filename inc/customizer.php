@@ -30,6 +30,7 @@
 
       // Subtitle
       $wp_customize->add_setting( 'hero_subtitle', [
+          'default' => __( 'Your tagline goes here', 'themename' ),
           'sanitize_callback' => 'sanitize_text_field',
       ]);
       $wp_customize->add_control( 'hero_subtitle', [
@@ -50,6 +51,7 @@
       ]);
 
       $wp_customize->add_setting( 'hero_btn_url', [
+          'default' => '#',
           'sanitize_callback' => 'esc_url_raw',
       ]);
       $wp_customize->add_control( 'hero_btn_url', [

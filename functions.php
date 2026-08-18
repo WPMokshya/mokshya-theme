@@ -268,9 +268,3 @@ function mokshya_customizer_css() {
 }
 add_action('wp_head', 'mokshya_customizer_css');
 
-function themename_hero_assets() {
-    if ( is_front_page() && get_theme_mod( 'hero_enable', true ) ) {
-        wp_enqueue_style( 'themename-hero', get_template_directory_uri() . '/assets/css/hero-banner.css' );
-    }
-}
-add_action( 'wp_enqueue_scripts', 'themename_hero_assets' );
