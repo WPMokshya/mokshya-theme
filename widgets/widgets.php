@@ -6,7 +6,7 @@ function my_custom_theme_widgets_init() {
         'id'=>'right-sidebar',
         'description' =>__('Widgets in add here will be shown on right side of pages and posts.'),
         'before_widget' => '<div id="%1$s" class="widget %2$s">',
-        'after_widget' => '</div',
+        'after_widget' => '</div>',
         'before_title' => '<h2 class="widget-title">',
         'after_title' => '</h2>',
     ));
@@ -16,7 +16,7 @@ function my_custom_theme_widgets_init() {
         'id' => 'header-sidebar',
         'description' =>__('Widgets in add here will be shown on right header side.'),
         'before_widget' => '<div id="%1$s" class="widget %2$s">',
-        'after_widget' => '</div',
+        'after_widget' => '</div>',
         'before_title' => '<h2 class="widget-title">',
         'after_title' => '</h2>',
     ));
