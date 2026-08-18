@@ -40,6 +40,16 @@
   }
 }
 
+.footer-about {
+  .site-branding {
+    .site-title {
+      a {
+        color: #fff;
+      }
+    }
+  }
+}
+
 // Footer bottom bar
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -58,9 +68,15 @@
 }
 
 .footer-widget-area {
-  &.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
-  &.grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
-  &.grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+  &.grid-cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  &.grid-cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  &.grid-cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 // Responsive
