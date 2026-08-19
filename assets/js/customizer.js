@@ -7,13 +7,6 @@
 (function($) {
     'use strict';
 
-    // Container Width
-    wp.customize('mokshya_container_width', function(value) {
-        value.bind(function(to) {
-            $('.mokshya-container').css('max-width', to + 'px');
-        });
-    });
-
     // Primary Color
     wp.customize('mokshya_primary_color', function(value) {
         value.bind(function(to) {

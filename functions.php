@@ -190,10 +190,6 @@ function mokshya_dynamic_css()
 {
     $css = '';
 
-    // Container Width
-    $container_width = get_theme_mod('mokshya_container_width', 1200);
-    $css .= '.mokshya-container { max-width: ' . absint($container_width) . 'px; }';
-
     // Primary Color
     $primary_color = get_theme_mod('mokshya_primary_color', '#0073aa');
     $css .= 'a, .primary-color { color: ' . esc_attr($primary_color) . '; }';
@@ -258,19 +254,3 @@ function mokshya_optimize_wordpress()
     remove_action('wp_print_styles', 'print_emoji_styles');
 }
 add_action('init', 'mokshya_optimize_wordpress');
-
-/**
- * Add custom CSS for customizer settings
- */
-function mokshya_customizer_css()
-{
-    $header_bg_color = get_theme_mod('mokshya_header_background_color', '#ffffff');
-?>
-    <style type="text/css">
-        .mokshya-header {
-            background-color: <?php echo esc_attr($header_bg_color); ?>;
-        }
-    </style>
-<?php
-}
-add_action('wp_head', 'mokshya_customizer_css');

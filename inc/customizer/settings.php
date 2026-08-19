@@ -27,13 +27,5 @@ function mokshya_customize_register($wp_customize) {
     mokshya_register_typography_settings($wp_customize);
     mokshya_register_footer_settings($wp_customize);
     mokshya_register_social_settings($wp_customize);
-
-    // Selective Refresh
-    if (isset($wp_customize->selective_refresh)) {
-        $wp_customize->selective_refresh->add_partial('mokshya_container_width', array(
-            'selector'        => '.mokshya-container',
-            'render_callback' => '__return_false',
-        ));
-    }
 }
 add_action('customize_register', 'mokshya_customize_register');
