@@ -57,7 +57,6 @@ $columns = isset($layout_columns[$layout]) ? $layout_columns[$layout] : 4;
                     echo wp_kses_post(get_theme_mod('mokshya_copyright_text', $default_copyright));
                     ?>
                 </div>
-                <?php mokshya_social_icons(); ?>
             </div>
         </div>
     </div>

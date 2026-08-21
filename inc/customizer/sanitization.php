@@ -33,13 +33,6 @@ function mokshya_sanitize_integer($input) {
 }
 
 /**
- * Sanitize URL
- */
-function mokshya_sanitize_url($url) {
-    return esc_url_raw($url);
-}
-
-/**
  * Sanitize HTML
  */
 function mokshya_sanitize_html($html) {

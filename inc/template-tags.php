@@ -182,7 +182,6 @@ function mokshya_footer_column_default( $column ) {
                     if ( $description ) : ?>
                         <p class="footer-tagline"><?php echo esc_html( $description ); ?></p>
                     <?php endif; ?>
-                    <?php mokshya_social_icons(); ?>
                 </div>
             </div>
             <?php
@@ -238,52 +237,5 @@ function mokshya_footer_column_default( $column ) {
             <?php
             break;
 
-        case 4:
-            ?>
-            <div class="footer-widget footer-default-social">
-                <h3 class="widget-title"><?php esc_html_e( 'Follow Us', 'mokshya' ); ?></h3>
-                <p><?php esc_html_e( 'Stay connected on social media.', 'mokshya' ); ?></p>
-                <?php mokshya_social_icons(); ?>
-            </div>
-            <?php
-            break;
     }
-}
-
-/**
- * Display social icons
- */
-function mokshya_social_icons() {
-    $facebook = get_theme_mod('mokshya_facebook_url');
-    $twitter = get_theme_mod('mokshya_twitter_url');
-    $instagram = get_theme_mod('mokshya_instagram_url');
-    $linkedin = get_theme_mod('mokshya_linkedin_url');
-    
-    if (!$facebook && !$twitter && !$instagram && !$linkedin) {
-        return;
-    }
-    ?>
-    <div class="social-icons">
-        <?php if ($facebook) : ?>
-            <a href="<?php echo esc_url($facebook); ?>" target="_blank" rel="noopener">
-                <i class="fa-brands fa-facebook"></i>
-            </a>
-        <?php endif; ?>
-        <?php if ($twitter) : ?>
-            <a href="<?php echo esc_url($twitter); ?>" target="_blank" rel="noopener">
-                <i class="fa-brands fa-twitter"></i>
-            </a>
-        <?php endif; ?>
-        <?php if ($instagram) : ?>
-            <a href="<?php echo esc_url($instagram); ?>" target="_blank" rel="noopener">
-                <i class="fa-brands fa-instagram"></i>
-            </a>
-        <?php endif; ?>
-        <?php if ($linkedin) : ?>
-            <a href="<?php echo esc_url($linkedin); ?>" target="_blank" rel="noopener">
-                <i class="fa-brands fa-linkedin"></i>
-            </a>
-        <?php endif; ?>
-    </div>
-    <?php
 }
