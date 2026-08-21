@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Customizer: Color Settings (registered under the default "Colors" panel)
  *
@@ -12,7 +13,8 @@ if (!defined('ABSPATH')) {
 /**
  * Register color settings
  */
-function mokshya_register_color_settings($wp_customize) {
+function mokshya_register_color_settings($wp_customize)
+{
 
     // Primary Color
     $wp_customize->add_setting('mokshya_primary_color', array(
@@ -40,7 +42,7 @@ function mokshya_register_color_settings($wp_customize) {
 
     // Header Background Color
     $wp_customize->add_setting('mokshya_header_bg_color', array(
-        'default'           => '#ffffff',
+        'default'           => '#F5F0E8',
         'sanitize_callback' => 'sanitize_hex_color',
         'transport'         => 'postMessage',
     ));
