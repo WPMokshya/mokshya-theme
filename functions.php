@@ -110,19 +110,6 @@ function mokshya_widgets_init()
         'before_title'  => '<h3 class="widget-title">',
         'after_title'   => '</h3>',
     ));
-
-    // Footer Widgets (4 columns)
-    for ($i = 1; $i <= 4; $i++) {
-        register_sidebar(array(
-            'name'          => sprintf(__('Footer Widget %d', 'mokshya'), $i),
-            'id'            => 'footer-' . $i,
-            'description'   => sprintf(__('Add widgets here to appear in footer column %d.', 'mokshya'), $i),
-            'before_widget' => '<div id="%1$s" class="footer-widget %2$s">',
-            'after_widget'  => '</div>',
-            'before_title'  => '<h3 class="widget-title">',
-            'after_title'   => '</h3>',
-        ));
-    }
 }
 add_action('widgets_init', 'mokshya_widgets_init');
 
@@ -190,10 +177,6 @@ function mokshya_dynamic_css()
 {
     $css = '';
 
-    // Container Width
-    $container_width = get_theme_mod('mokshya_container_width', 1200);
-    $css .= '.mokshya-container { max-width: ' . absint($container_width) . 'px; }';
-
     // Primary Color
     $primary_color = get_theme_mod('mokshya_primary_color', '#0073aa');
     $css .= 'a, .primary-color { color: ' . esc_attr($primary_color) . '; }';
@@ -258,19 +241,3 @@ function mokshya_optimize_wordpress()
     remove_action('wp_print_styles', 'print_emoji_styles');
 }
 add_action('init', 'mokshya_optimize_wordpress');
-
-/**
- * Add custom CSS for customizer settings
- */
-function mokshya_customizer_css()
-{
-    $header_bg_color = get_theme_mod('mokshya_header_background_color', '#ffffff');
-?>
-    <style type="text/css">
-        .mokshya-header {
-            background-color: <?php echo esc_attr($header_bg_color); ?>;
-        }
-    </style>
-<?php
-}
-add_action('wp_head', 'mokshya_customizer_css');

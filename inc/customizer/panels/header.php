@@ -36,31 +36,6 @@ function mokshya_register_header_settings($wp_customize) {
         ),
     ));
 
-    // Sticky Header
-    $wp_customize->add_setting('mokshya_sticky_header', array(
-        'default'           => true,
-        'sanitize_callback' => 'mokshya_sanitize_checkbox',
-    ));
-
-    $wp_customize->add_control('mokshya_sticky_header', array(
-        'label'   => __('Enable Sticky Header', 'mokshya'),
-        'section' => 'mokshya_header_settings',
-        'type'    => 'checkbox',
-    ));
-
-    // Transparent Header
-    $wp_customize->add_setting('mokshya_transparent_header', array(
-        'default'           => false,
-        'sanitize_callback' => 'mokshya_sanitize_checkbox',
-    ));
-
-    $wp_customize->add_control('mokshya_transparent_header', array(
-        'label'       => __('Transparent Header (on homepage)', 'mokshya'),
-        'section'     => 'mokshya_header_settings',
-        'type'        => 'checkbox',
-        'description' => __('Make header transparent on homepage', 'mokshya'),
-    ));
-
     // Header Search
     $wp_customize->add_setting('mokshya_header_search', array(
         'default'           => true,
@@ -72,16 +47,4 @@ function mokshya_register_header_settings($wp_customize) {
         'section' => 'mokshya_header_settings',
         'type'    => 'checkbox',
     ));
-
-    // Header Background Color
-    $wp_customize->add_setting('mokshya_header_background_color', array(
-        'default'           => '#ffffff',
-        'sanitize_callback' => 'sanitize_hex_color',
-        'transport'         => 'postMessage',
-    ));
-
-    $wp_customize->add_control(new WP_Customize_Color_Control($wp_customize, 'mokshya_header_background_color', array(
-        'label'   => __('Header Background Color', 'mokshya'),
-        'section' => 'mokshya_header_settings',
-    )));
 }

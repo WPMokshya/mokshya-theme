@@ -10,14 +10,6 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Get container width
- */
-function mokshya_get_container_width() {
-    $width = get_theme_mod('mokshya_container_width', 1200);
-    return absint($width);
-}
-
-/**
  * Check if sidebar should be displayed
  */
 function mokshya_display_sidebar() {
@@ -35,13 +27,6 @@ function mokshya_display_sidebar() {
 }
 
 /**
- * Get sidebar position
- */
-function mokshya_get_sidebar_position() {
-    return get_theme_mod('mokshya_layout', 'right-sidebar');
-}
-
-/**
  * Body classes
  */
 function mokshya_body_classes($classes) {
@@ -55,10 +40,6 @@ function mokshya_body_classes($classes) {
     // Add header layout class
     $header_layout = get_theme_mod('mokshya_header_layout', 'layout-1');
     $classes[] = 'mokshya-header-' . $header_layout;
-
-    // Add footer layout class
-    $footer_layout = get_theme_mod('mokshya_footer_layout', 'layout-1');
-    $classes[] = 'mokshya-footer-' . $footer_layout;
 
     return $classes;
 }
@@ -96,43 +77,9 @@ function mokshya_display_header() {
 }
 
 /**
- * Get footer layout
- */
-function mokshya_get_footer_layout() {
-    return get_theme_mod('mokshya_footer_layout', 'layout-1');
-}
-
-/**
  * Display footer layout
  */
 function mokshya_display_footer() {
     get_template_part('template-parts/footer/footer');
 }
 
-/**
- * Check if transparent header is enabled
- */
-function mokshya_is_transparent_header() {
-    return get_theme_mod('mokshya_transparent_header', false);
-}
-
-/**
- * Check if sticky header is enabled
- */
-function mokshya_is_sticky_header() {
-    return get_theme_mod('mokshya_sticky_header', true);
-}
-
-/**
- * Get primary color
- */
-function mokshya_get_primary_color() {
-    return get_theme_mod('mokshya_primary_color', '#0073aa');
-}
-
-/**
- * Get secondary color
- */
-function mokshya_get_secondary_color() {
-    return get_theme_mod('mokshya_secondary_color', '#23282d');
-}
