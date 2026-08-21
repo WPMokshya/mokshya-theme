@@ -110,19 +110,6 @@ function mokshya_widgets_init()
         'before_title'  => '<h3 class="widget-title">',
         'after_title'   => '</h3>',
     ));
-
-    // Footer Widgets (4 columns)
-    for ($i = 1; $i <= 4; $i++) {
-        register_sidebar(array(
-            'name'          => sprintf(__('Footer Widget %d', 'mokshya'), $i),
-            'id'            => 'footer-' . $i,
-            'description'   => sprintf(__('Add widgets here to appear in footer column %d.', 'mokshya'), $i),
-            'before_widget' => '<div id="%1$s" class="footer-widget %2$s">',
-            'after_widget'  => '</div>',
-            'before_title'  => '<h3 class="widget-title">',
-            'after_title'   => '</h3>',
-        ));
-    }
 }
 add_action('widgets_init', 'mokshya_widgets_init');
 

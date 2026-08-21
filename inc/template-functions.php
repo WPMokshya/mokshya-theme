@@ -41,10 +41,6 @@ function mokshya_body_classes($classes) {
     $header_layout = get_theme_mod('mokshya_header_layout', 'layout-1');
     $classes[] = 'mokshya-header-' . $header_layout;
 
-    // Add footer layout class
-    $footer_layout = get_theme_mod('mokshya_footer_layout', 'layout-1');
-    $classes[] = 'mokshya-footer-' . $footer_layout;
-
     return $classes;
 }
 add_filter('body_class', 'mokshya_body_classes');
@@ -78,13 +74,6 @@ function mokshya_get_header_layout() {
 function mokshya_display_header() {
     $layout = mokshya_get_header_layout();
     get_template_part('template-parts/header/header', $layout);
-}
-
-/**
- * Get footer layout
- */
-function mokshya_get_footer_layout() {
-    return get_theme_mod('mokshya_footer_layout', 'layout-1');
 }
 
 /**
