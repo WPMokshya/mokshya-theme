@@ -1,7 +1,15 @@
 $mokshya-text: #1a1a1a;
-$mokshya-text-light: #666;
-$mokshya-border: #ececec;
-$mokshya-accent: #0073aa;
+$mokshya-text-light: #8a8a8a;
+$mokshya-text-muted: #8a8a8a;
+$mokshya-text-faint: #b0b0b0;
+$mokshya-text-body: #555555;
+$mokshya-border: #e5e5e5;
+$mokshya-border-light: #eeeeee;
+$mokshya-bg-alt: #fafafa;
+$mokshya-accent: #4f6df5;
+$mokshya-radius: 12px;
+$mokshya-radius-lg: 14px;
+$mokshya-radius-sm: 6px;
 $mokshya-transition: 0.25s ease;
 
 header.mokshya-header {
@@ -37,9 +45,11 @@ header.mokshya-header {
   }
 
   .site-title {
-    font-size: 1.375rem;
-    font-weight: 700;
+    font-size: 1.25rem;
+    font-weight: 600;
     line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin: 0 0 2px;
 
     a {
       color: $mokshya-text;
@@ -49,14 +59,32 @@ header.mokshya-header {
 
   .site-description {
     margin: 2px 0 0;
-    font-size: 0.8rem;
-    color: $mokshya-text-light;
+    font-size: 0.8125rem;
+    color: $mokshya-text-muted;
   }
 }
 
 header.sticky .site-branding img,
 header.sticky .site-branding .custom-logo {
   max-height: 38px;
+}
+
+// Layout 2 centers the logo above the title/description, matching the stacked reference header
+.mokshya-header-layout-2 .site-branding {
+  flex-direction: column;
+  gap: 0;
+
+  .site-logo {
+    margin-bottom: 12px;
+  }
+
+  .site-title {
+    margin: 0 0 4px;
+  }
+
+  .site-description {
+    margin: 0;
+  }
 }
 
 // Shared: Primary Navigation
@@ -74,9 +102,9 @@ header.sticky .site-branding .custom-logo {
       > a {
         display: block;
         padding: 10px 16px;
-        color: $mokshya-text;
+        color: $mokshya-text-muted;
         text-decoration: none;
-        font-size: 0.9375rem;
+        font-size: 0.8125rem;
         font-weight: 500;
         transition: color $mokshya-transition;
       }
@@ -88,7 +116,7 @@ header.sticky .site-branding .custom-logo {
         right: 16px;
         bottom: 4px;
         height: 2px;
-        background: $mokshya-accent;
+        background: $mokshya-text;
         transform: scaleX(0);
         transform-origin: left;
         transition: transform $mokshya-transition;
@@ -97,7 +125,7 @@ header.sticky .site-branding .custom-logo {
       &:hover > a,
       &.current-menu-item > a,
       &.current_page_item > a {
-        color: $mokshya-accent;
+        color: $mokshya-text;
       }
 
       &:hover::after,
@@ -167,7 +195,7 @@ header.sticky .site-branding .custom-logo {
     display: flex;
     align-items: center;
     border: 1px solid $mokshya-border;
-    border-radius: 20px;
+    border-radius: $mokshya-radius-sm * 3;
     padding: 4px 6px 4px 14px;
     transition: border-color $mokshya-transition;
 
@@ -313,8 +341,8 @@ header.sticky .site-branding .custom-logo {
 
   .header-top {
     text-align: center;
-    padding: 12px 0;
-    border-bottom: 1px solid $mokshya-border;
+    padding: 20px 0 16px;
+    border-bottom: 1px solid $mokshya-border-light;
   }
 
   .header-center {

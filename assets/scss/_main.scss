@@ -21,25 +21,24 @@ main {
 
 // Sidebar Widgets
 .secondary {
-  .widget {
-    margin-bottom: 40px;
-    padding-bottom: 40px;
-    border-bottom: 1px solid #ececec;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 
-    &:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
-    }
+  .widget {
+    border: 1px solid $mokshya-border-light;
+    border-radius: $mokshya-radius;
+    padding: 16px;
+    background: $mokshya-bg-alt;
   }
 
   .widget-title {
-    margin: 0 0 20px;
-    font-size: 0.9rem;
-    font-weight: 700;
+    margin: 0 0 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #1a1a1a;
+    letter-spacing: 0.04em;
+    color: $mokshya-text-muted;
   }
 
   ul {
@@ -57,20 +56,42 @@ main {
   }
 
   a {
-    color: #4a4a4a;
+    color: $mokshya-text-body;
     text-decoration: none;
-    font-size: 0.9375rem;
+    font-size: 0.8125rem;
     transition: color 0.2s ease;
 
     &:hover {
-      color: #0073aa;
+      color: $mokshya-accent;
     }
   }
 
-  // Search block
+  // Search widget / search form
+  .search-form {
+    display: flex;
+    gap: 6px;
+  }
+
+  .search-field {
+    flex: 1;
+    padding: 7px 10px;
+    font-size: 0.75rem;
+    border: 1px solid $mokshya-border;
+    border-radius: $mokshya-radius-sm;
+  }
+
+  .search-submit {
+    padding: 7px 10px;
+    background: $mokshya-text;
+    color: #fff;
+    border: none;
+    border-radius: $mokshya-radius-sm;
+    cursor: pointer;
+  }
+
   .wp-block-search__inside-wrapper {
-    border: 1px solid #ececec;
-    border-radius: 20px;
+    border: 1px solid $mokshya-border;
+    border-radius: $mokshya-radius-sm * 3;
     overflow: hidden;
   }
 
@@ -78,13 +99,13 @@ main {
     border: none;
     outline: none;
     padding: 10px 16px;
-    font-size: 0.9rem;
+    font-size: 0.8125rem;
     flex: 1;
   }
 
   .wp-block-search__button {
     border: none;
-    background: #0073aa;
+    background: $mokshya-text;
     color: #fff;
     padding: 10px 18px;
     cursor: pointer;
@@ -95,67 +116,162 @@ main {
     }
   }
 
-  // Latest Comments block
+  // Recent Posts widget
+  .widget_recent_entries a {
+    color: $mokshya-accent;
+  }
+
+  // Recent Comments widget
+  .widget_recent_comments,
   .wp-block-latest-comments {
     li {
-      font-size: 0.9375rem;
-      line-height: 1.6;
+      color: $mokshya-text-body;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+    }
+
+    a {
+      color: $mokshya-accent;
     }
   }
 
   .wp-block-latest-comments__comment-author {
     font-weight: 600;
-    color: #1a1a1a;
+    color: $mokshya-text;
   }
 }
 
-// Post
-.mokshya-post {
-  margin-bottom: 48px;
-  padding-bottom: 48px;
-  border-bottom: 1px solid #ececec;
+// Post card
+.mokshya-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 
-  &:last-child {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
-  }
+.mokshya-primary .hentry {
+  border: 1px solid $mokshya-border;
+  border-radius: $mokshya-radius-lg;
+  padding: 24px;
+  background: #fff;
 
-  h2 {
-    margin: 0 0 20px;
-    font-size: 1.625rem;
-    font-weight: 700;
-    line-height: 1.3;
-    color: #1a1a1a;
-  }
-
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 6px;
-    margin-bottom: 24px;
-  }
-
-  p {
+  .post-thumbnail {
     margin: 0 0 16px;
-    color: #4a4a4a;
-    font-size: 1rem;
-    line-height: 1.75;
 
-    &:last-child {
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: $mokshya-radius-sm;
+    }
+  }
+
+  .dot {
+    width: 3px;
+    height: 3px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: $mokshya-text-faint;
+  }
+
+  .entry-meta-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 0.75rem;
+    color: $mokshya-text-muted;
+
+    .posted-on,
+    .reading-time {
+      font-size: 0.75rem;
+      color: $mokshya-text-muted;
+    }
+  }
+
+  .cat-links a {
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $mokshya-accent;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .entry-header {
+    margin-bottom: 10px;
+  }
+
+  .entry-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: $mokshya-text;
+
+    a {
+      color: $mokshya-text;
+      text-decoration: none;
+    }
+  }
+
+  .entry-content {
+    margin: 0 0 16px;
+    font-size: 0.875rem;
+    color: $mokshya-text-body;
+    line-height: 1.6;
+
+    p:last-child {
       margin-bottom: 0;
     }
   }
 
-  a {
-    color: #0073aa;
-    text-decoration: underline;
-    text-decoration-color: rgba(0, 115, 170, 0.35);
-    transition: text-decoration-color 0.2s ease;
+  .entry-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
 
-    &:hover {
-      text-decoration-color: #0073aa;
+    .entry-meta,
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: $mokshya-text-muted;
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+    }
+
+    .tags-links {
+      font-size: 0.75rem;
+      color: $mokshya-text-muted;
+
+      a {
+        color: $mokshya-text-muted;
+        text-decoration: none;
+      }
+    }
+
+    .read-more {
+      padding: 6px 14px;
+      font-size: 0.75rem;
+      background: $mokshya-text;
+      color: #fff;
+      border: none;
+      border-radius: $mokshya-radius-sm;
+      text-decoration: none;
+      cursor: pointer;
+      transition: filter 0.2s ease;
+      flex-shrink: 0;
+
+      &:hover {
+        filter: brightness(0.85);
+        color: #fff;
+      }
     }
   }
 }
@@ -171,12 +287,11 @@ main {
     width: 100%;
   }
 
-  .mokshya-post {
-    margin-bottom: 36px;
-    padding-bottom: 36px;
+  .mokshya-primary .hentry {
+    padding: 20px;
 
-    h2 {
-      font-size: 1.375rem;
+    .entry-title {
+      font-size: 1.125rem;
     }
   }
 }

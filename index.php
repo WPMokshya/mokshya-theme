@@ -5,14 +5,7 @@
 
 		if (have_posts()):
 			while (have_posts()) : the_post();
-		?>
-				<div class="mokshya-post">
-					<h2><?php the_title(); ?></h2>
-					<div><?php the_post_thumbnail('medium'); ?></div>
-					<div><?php the_content(); ?></div>
-				</div>
-
-		<?php
+				get_template_part('template-parts/content/content');
 			endwhile;
 		else:
 			echo '<p>No content found</p>';
