@@ -1,13 +1,13 @@
 .site-footer {
-  background: var(--footer-bg, #23282d);
-  color: #ccc;
+  background: $mokshya-bg-alt;
+  color: $mokshya-text-muted;
 
   a {
-    color: #ccc;
+    color: $mokshya-text-muted;
     text-decoration: none;
 
     &:hover {
-      color: #fff;
+      color: $mokshya-text;
     }
   }
 
@@ -20,18 +20,19 @@
 
 // Footer bottom bar
 .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 20px 0;
+  border-top: 1px solid $mokshya-border-light;
+  padding: 18px 0;
+  text-align: center;
 
   .footer-bottom-content {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     gap: 20px;
   }
 
   .copyright {
-    font-size: 0.875rem;
+    font-size: 0.75rem;
   }
 }
 

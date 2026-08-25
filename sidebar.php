@@ -1,4 +1,4 @@
-<aside class="secondary" id="secondary" class="widget-area">
+<aside id="secondary" class="secondary widget-area">
     <?php if (is_active_sidebar('right-sidebar')): ?>
         <?php dynamic_sidebar('right-sidebar'); ?>
         <?php else: ?>

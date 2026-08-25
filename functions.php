@@ -188,11 +188,11 @@ function mokshya_dynamic_css()
 
     // Header Background
     $header_bg = get_theme_mod('mokshya_header_bg_color', '#ffffff');
-    $css .= 'header { background-color: ' . esc_attr($header_bg) . '; }';
+    $css .= 'header.mokshya-header { background-color: ' . esc_attr($header_bg) . '; }';
 
     // Footer Background
     $footer_bg = get_theme_mod('mokshya_footer_bg_color', '');
-    $css .= 'footer { background-color: ' . esc_attr($footer_bg) . '; }';
+    $css .= 'footer.site-footer { background-color: ' . esc_attr($footer_bg) . '; }';
 
     // Typography
     $body_font = get_theme_mod('mokshya_body_font_family', 'Roboto');

@@ -19,9 +19,6 @@ if (!defined('ABSPATH')) {
         </div>
         <div class="header-bottom">
             <?php mokshya_primary_navigation(); ?>
-            <?php if (get_theme_mod('mokshya_header_search', true)) : ?>
-                <?php mokshya_search_form(); ?>
-            <?php endif; ?>
             <?php if (class_exists('WooCommerce')) : ?>
                 <?php mokshya_header_cart(); ?>
             <?php endif; ?>
