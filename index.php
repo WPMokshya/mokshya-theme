@@ -1,4 +1,9 @@
 <?php get_header(); ?>
+
+<?php if (is_front_page() && !is_home()) : ?>
+    <?php get_template_part('template-parts/hero', 'banner'); ?>
+<?php endif; ?>
+
 <main>
 	<div class="mokshya-primary" id="mokshya-primary">
 		<?php
