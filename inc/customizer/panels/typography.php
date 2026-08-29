@@ -16,6 +16,7 @@ function mokshya_register_typography_settings($wp_customize) {
 
     $wp_customize->add_section('mokshya_typography_settings', array(
         'title'    => __('Typography', 'mokshya'),
+        'panel'    => 'mokshya_global_settings',
         'priority' => 40,
     ));
 
