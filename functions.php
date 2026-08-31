@@ -194,6 +194,25 @@ function mokshya_dynamic_css()
     $footer_bg = get_theme_mod('mokshya_footer_bg_color', '');
     $css .= 'footer.site-footer { background-color: ' . esc_attr($footer_bg) . '; }';
 
+    // Buttons
+    $button_bg_color = get_theme_mod('mokshya_button_bg_color', '#0073aa');
+    $button_text_color = get_theme_mod('mokshya_button_text_color', '#ffffff');
+    $button_hover_bg_color = get_theme_mod('mokshya_button_hover_bg_color', '#005177');
+    $button_hover_text_color = get_theme_mod('mokshya_button_hover_text_color', '#ffffff');
+    $button_border_color = get_theme_mod('mokshya_button_border_color', '#0073aa');
+    $button_border_width = get_theme_mod('mokshya_button_border_width', 0);
+    $button_border_style = get_theme_mod('mokshya_button_border_style', 'solid');
+    $button_border_radius = get_theme_mod('mokshya_button_border_radius', 0);
+    $button_padding_vertical = get_theme_mod('mokshya_button_padding_vertical', 12);
+    $button_padding_horizontal = get_theme_mod('mokshya_button_padding_horizontal', 24);
+    $button_font_size = get_theme_mod('mokshya_button_font_size', 16);
+    $button_font_weight = get_theme_mod('mokshya_button_font_weight', '600');
+    $button_transition_duration = get_theme_mod('mokshya_button_transition_duration', 200);
+    $button_selectors = 'button, .button, .btn, .wp-block-button__link, .wp-element-button';
+    $button_hover_selectors = 'button:hover, .button:hover, .btn:hover, .wp-block-button__link:hover, .wp-element-button:hover';
+    $css .= $button_selectors . ' { background-color: ' . esc_attr($button_bg_color) . '; border: ' . absint($button_border_width) . 'px ' . esc_attr($button_border_style) . ' ' . esc_attr($button_border_color) . '; border-radius: ' . absint($button_border_radius) . 'px; color: ' . esc_attr($button_text_color) . '; font-size: ' . absint($button_font_size) . 'px; font-weight: ' . esc_attr($button_font_weight) . '; padding: ' . absint($button_padding_vertical) . 'px ' . absint($button_padding_horizontal) . 'px; transition: background-color ' . absint($button_transition_duration) . 'ms ease, border-color ' . absint($button_transition_duration) . 'ms ease, color ' . absint($button_transition_duration) . 'ms ease; }';
+    $css .= $button_hover_selectors . ' { background-color: ' . esc_attr($button_hover_bg_color) . '; color: ' . esc_attr($button_hover_text_color) . '; }';
+
     // Typography
     $body_font = get_theme_mod('mokshya_body_font_family', 'Roboto');
     $body_font_size = get_theme_mod('mokshya_body_font_size', 16);
