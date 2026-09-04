@@ -1,3 +1,4 @@
+@charset "UTF-8";
 /*
 Theme Name: Mokshya
 Theme URI:
@@ -810,6 +811,118 @@ main {
     padding: 0 1.5rem;
   }
 }
+.mokshya-blog article {
+  background: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.mokshya-blog article .entry-title a {
+  text-decoration: none;
+  color: inherit;
+}
+.mokshya-blog article .entry-meta-top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #777;
+}
+.mokshya-blog article .entry-meta-top .dot::before {
+  content: "•";
+}
+
+.mokshya-blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+.mokshya-blog-grid article {
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.mokshya-blog-grid article .post-thumbnail img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.mokshya-blog-grid article .entry-header,
+.mokshya-blog-grid article .entry-meta-top,
+.mokshya-blog-grid article .entry-content,
+.mokshya-blog-grid article .entry-footer {
+  padding: 0 1rem;
+}
+.mokshya-blog-grid article .entry-header {
+  margin-top: 1rem;
+}
+.mokshya-blog-grid article .entry-footer {
+  margin-top: auto;
+  padding-bottom: 1rem;
+}
+
+.mokshya-blog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.mokshya-blog-list article {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.mokshya-blog-list article .post-thumbnail {
+  flex: 0 0 240px;
+}
+.mokshya-blog-list article .post-thumbnail img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.mokshya-blog-list article .entry-content-wrap {
+  flex: 1;
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .mokshya-blog-list article {
+    flex-direction: column;
+  }
+  .mokshya-blog-list .post-thumbnail {
+    flex-basis: auto;
+  }
+}
+
+.mokshya-blog-classic {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.mokshya-blog-classic article {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 2rem;
+}
+.mokshya-blog-classic article .post-thumbnail img {
+  width: 100%;
+  aspect-ratio: 21/9;
+  object-fit: cover;
+}
+.mokshya-blog-classic article .entry-header,
+.mokshya-blog-classic article .entry-meta-top,
+.mokshya-blog-classic article .entry-content,
+.mokshya-blog-classic article .entry-footer {
+  padding: 1rem 0;
+}
+.mokshya-blog-classic article .entry-title {
+  font-size: 2rem;
+}
+.mokshya-blog-classic article:last-child {
+  border-bottom: none;
+}
+
 .site-footer {
   background: #fafafa;
   color: #8a8a8a;

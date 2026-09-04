@@ -54,11 +54,6 @@ function mokshya_theme_setup()
         'flex-width'  => true,
     ));
 
-    // Add theme support for custom background
-    add_theme_support('custom-background', array(
-        'default-color' => 'ffffff',
-    ));
-
     // Enable selective refresh for widgets
     add_theme_support('customize-selective-refresh-widgets');
 
