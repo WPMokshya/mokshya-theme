@@ -231,6 +231,7 @@ require_once MOKSHYA_THEME_DIR . '/inc/customizer/sanitization.php';
 require_once MOKSHYA_THEME_DIR . '/inc/customizer/settings.php';
 require_once MOKSHYA_THEME_DIR . '/widgets/widgets.php';
 require_once MOKSHYA_THEME_DIR . '/inc/customizer.php';
+require_once MOKSHYA_THEME_DIR . '/inc/blocks.php';
 
 // Include WooCommerce integration if WooCommerce is active
 if (class_exists('WooCommerce')) {
