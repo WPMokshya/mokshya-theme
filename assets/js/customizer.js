@@ -37,11 +37,54 @@
         });
     });
 
-    // Header Background Color
+    // Header Background
+    function updateHeaderBackground() {
+        var bgType = wp.customize('mokshya_header_bg_type') ? wp.customize('mokshya_header_bg_type')() : 'color';
+        var $header = $('header.mokshya-header');
+
+        if (bgType === 'gradient') {
+            var startColor = wp.customize('mokshya_header_bg_gradient_start') ? wp.customize('mokshya_header_bg_gradient_start')() : '#667eea';
+            var endColor = wp.customize('mokshya_header_bg_gradient_end') ? wp.customize('mokshya_header_bg_gradient_end')() : '#764ba2';
+            var direction = wp.customize('mokshya_header_bg_gradient_direction') ? wp.customize('mokshya_header_bg_gradient_direction')() : 'to right';
+
+            if (direction === 'radial') {
+                $header.css({
+                    'background': 'radial-gradient(circle, ' + startColor + ', ' + endColor + ')',
+                    'background-color': ''
+                });
+            } else {
+                $header.css({
+                    'background': 'linear-gradient(' + direction + ', ' + startColor + ', ' + endColor + ')',
+                    'background-color': ''
+                });
+            }
+        } else {
+            var bgColor = wp.customize('mokshya_header_bg_color') ? wp.customize('mokshya_header_bg_color')() : '#ffffff';
+            $header.css({
+                'background': bgColor,
+                'background-color': bgColor
+            });
+        }
+    }
+
+    wp.customize('mokshya_header_bg_type', function(value) {
+        value.bind(updateHeaderBackground);
+    });
+
     wp.customize('mokshya_header_bg_color', function(value) {
-        value.bind(function(to) {
-            $('header').css('background-color', to);
-        });
+        value.bind(updateHeaderBackground);
+    });
+
+    wp.customize('mokshya_header_bg_gradient_start', function(value) {
+        value.bind(updateHeaderBackground);
+    });
+
+    wp.customize('mokshya_header_bg_gradient_end', function(value) {
+        value.bind(updateHeaderBackground);
+    });
+
+    wp.customize('mokshya_header_bg_gradient_direction', function(value) {
+        value.bind(updateHeaderBackground);
     });
 
     // Footer Background Color
