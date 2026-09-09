@@ -166,6 +166,15 @@ function mokshya_customizer_scripts()
 add_action('customize_preview_init', 'mokshya_customizer_scripts');
 
 /**
+ * Enqueue Customizer Control Scripts
+ */
+function mokshya_customizer_control_scripts()
+{
+    wp_enqueue_script('mokshya-customizer-controls', MOKSHYA_THEME_URI . '/assets/js/customizer-controls.js', array('jquery', 'customize-controls'), MOKSHYA_VERSION, true);
+}
+add_action('customize_controls_enqueue_scripts', 'mokshya_customizer_control_scripts');
+
+/**
  * Generate Dynamic CSS
  */
 function mokshya_dynamic_css()
@@ -182,8 +191,23 @@ function mokshya_dynamic_css()
     $css .= '.secondary-color { color: ' . esc_attr($secondary_color) . '; }';
 
     // Header Background
-    $header_bg = get_theme_mod('mokshya_header_bg_color', '#ffffff');
-    $css .= 'header.mokshya-header { background-color: ' . esc_attr($header_bg) . '; }';
+    $header_bg_type = get_theme_mod('mokshya_header_bg_type', 'color');
+    if ($header_bg_type === 'gradient') {
+        $gradient_start = get_theme_mod('mokshya_header_bg_gradient_start', '#667eea');
+        $gradient_end   = get_theme_mod('mokshya_header_bg_gradient_end', '#764ba2');
+        $gradient_dir   = get_theme_mod('mokshya_header_bg_gradient_direction', 'to right');
+
+        if ($gradient_dir === 'radial') {
+            $css .= 'header.mokshya-header { background: radial-gradient(circle, ' . esc_attr($gradient_start) . ', ' . esc_attr($gradient_end) . '); }';
+        } else {
+            $css .= 'header.mokshya-header { background: linear-gradient(' . esc_attr($gradient_dir) . ', ' . esc_attr($gradient_start) . ', ' . esc_attr($gradient_end) . '); }';
+        }
+    } else {
+        $header_bg = get_theme_mod('mokshya_header_bg_color', '#ffffff');
+        if (!empty($header_bg)) {
+            $css .= 'header.mokshya-header { background: ' . esc_attr($header_bg) . '; background-color: ' . esc_attr($header_bg) . '; }';
+        }
+    }
 
     // Footer Background
     $footer_bg = get_theme_mod('mokshya_footer_bg_color', '');
