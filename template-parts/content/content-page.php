@@ -17,10 +17,13 @@ if (!defined('ABSPATH')) {
         </div>
     <?php endif; ?>
     
-    <header class="entry-header">
-        <?php the_title('<h1 class="entry-title">', '</h1>'); ?>
-    </header>
-    
+    <?php if (get_theme_mod('mokshya_page_header_enable', true)) : ?>
+        <header class="entry-header">
+            <?php mokshya_breadcrumbs(); ?>
+            <?php the_title('<h1 class="entry-title">', '</h1>'); ?>
+        </header>
+    <?php endif; ?>
+
     <div class="entry-content">
         <?php
         the_content();
