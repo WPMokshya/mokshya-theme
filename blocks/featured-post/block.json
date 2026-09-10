@@ -1,0 +1,56 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mokshya/featured-post",
+	"title": "Featured Post",
+	"category": "mokshya-blocks",
+	"icon": "grid-view",
+	"description": "A featured posts section: one large featured post followed by additional posts in an alternating left/right list. Optionally filter by category or author.",
+	"keywords": [ "post", "featured", "related posts", "blog", "latest posts", "query" ],
+	"textdomain": "mokshya",
+	"supports": {
+		"html": false,
+		"align": [ "wide" ]
+	},
+	"attributes": {
+		"categoryId": {
+			"type": "number",
+			"default": 0
+		},
+		"authorId": {
+			"type": "number",
+			"default": 0
+		},
+		"postsToShow": {
+			"type": "number",
+			"default": 5
+		},
+		"showCategory": {
+			"type": "boolean",
+			"default": true
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"default": true
+		},
+		"showDate": {
+			"type": "boolean",
+			"default": true
+		},
+		"showAuthor": {
+			"type": "boolean",
+			"default": true
+		},
+		"showAuthorAvatar": {
+			"type": "boolean",
+			"default": true
+		},
+		"showReadTime": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"editorScript": "mokshya-featured-post-editor",
+	"style": "mokshya-featured-post-style",
+	"render": "file:./render.php"
+}
