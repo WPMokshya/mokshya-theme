@@ -36,18 +36,6 @@ function mokshya_register_header_settings($wp_customize) {
         ),
     ));
 
-    // Header Search
-    $wp_customize->add_setting('mokshya_header_search', array(
-        'default'           => true,
-        'sanitize_callback' => 'mokshya_sanitize_checkbox',
-    ));
-
-    $wp_customize->add_control('mokshya_header_search', array(
-        'label'   => __('Show Search in Header', 'mokshya'),
-        'section' => 'mokshya_header_settings',
-        'type'    => 'checkbox',
-    ));
-
     // Header Background Type
     $wp_customize->add_setting('mokshya_header_bg_type', array(
         'default'           => 'color',
