@@ -182,10 +182,40 @@ function mokshya_breadcrumbs()
         return;
     }
 
-    // You can integrate Yoast SEO or Rank Math breadcrumbs here
+    // Never show breadcrumbs on the front page or the blog posts page
+    if (is_front_page() || is_home()) {
+        return;
+    }
+
+    // Prefer an active SEO plugin's breadcrumbs if available
     if (function_exists('yoast_breadcrumb')) {
         yoast_breadcrumb('<div class="breadcrumbs">', '</div>');
+        return;
     }
+
+    if (function_exists('rank_math_the_breadcrumbs')) {
+        rank_math_the_breadcrumbs();
+        return;
+    }
+
+    // Fallback breadcrumb trail (pages only, for now)
+    if (!is_page()) {
+        return;
+    }
+
+    $trail = array();
+
+    $ancestors = array_reverse(get_post_ancestors(get_the_ID()));
+    foreach ($ancestors as $ancestor_id) {
+        $trail[] = '<a href="' . esc_url(get_permalink($ancestor_id)) . '">' . esc_html(get_the_title($ancestor_id)) . '</a>';
+    }
+    $trail[] = '<span class="breadcrumbs-current">' . esc_html(get_the_title()) . '</span>';
+
+    echo '<nav class="breadcrumbs" aria-label="' . esc_attr__('Breadcrumb', 'mokshya') . '">';
+    echo '<a href="' . esc_url(home_url('/')) . '">' . esc_html__('Home', 'mokshya') . '</a>';
+    echo '<span class="breadcrumbs-sep">/</span>';
+    echo implode('<span class="breadcrumbs-sep">/</span>', $trail);
+    echo '</nav>';
 }
 
 /**
