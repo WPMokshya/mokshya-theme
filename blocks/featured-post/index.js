@@ -12,6 +12,7 @@
 	var SelectControl = components.SelectControl;
 	var RangeControl = components.RangeControl;
 	var ToggleControl = components.ToggleControl;
+	var TextControl = components.TextControl;
 
 	var ServerSideRender = serverSideRender;
 
@@ -56,13 +57,12 @@
 						{ title: __( 'Query', 'mokshya' ), initialOpen: true },
 						el( RangeControl, {
 							label: __( 'Number of Posts', 'mokshya' ),
-							help: __( 'The first post is shown as the large featured post; the rest alternate left/right below it.', 'mokshya' ),
 							value: attributes.postsToShow,
 							onChange: function ( value ) {
 								setAttributes( { postsToShow: value } );
 							},
-							min: 3,
-							max: 11,
+							min: 1,
+							max: 12,
 						} ),
 						el( SelectControl, {
 							label: __( 'Category', 'mokshya' ),
@@ -86,6 +86,30 @@
 							),
 							onChange: function ( value ) {
 								setAttributes( { authorId: value ? parseInt( value, 10 ) : 0 } );
+							},
+						} )
+					),
+					el(
+						PanelBody,
+						{ title: __( 'Layout', 'mokshya' ), initialOpen: true },
+						el( SelectControl, {
+							label: __( 'Card Layout', 'mokshya' ),
+							value: attributes.layout,
+							options: [
+								{ label: __( 'Image Top', 'mokshya' ), value: 'image-top' },
+								{ label: __( 'Image Left', 'mokshya' ), value: 'image-left' },
+								{ label: __( 'Text Only', 'mokshya' ), value: 'text-only' },
+							],
+							onChange: function ( value ) {
+								setAttributes( { layout: value } );
+							},
+						} ),
+						el( ToggleControl, {
+							label: __( 'Feature First Post', 'mokshya' ),
+							help: __( 'Displays the first post as a large full-width feature item above the rest.', 'mokshya' ),
+							checked: attributes.featureFirstPost,
+							onChange: function ( value ) {
+								setAttributes( { featureFirstPost: value } );
 							},
 						} )
 					),
@@ -135,7 +159,17 @@
 							onChange: function ( value ) {
 								setAttributes( { showReadTime: value } );
 							},
-						} )
+						} ),
+						attributes.showReadTime
+							? el( TextControl, {
+									label: __( 'Read Time Override', 'mokshya' ),
+									help: __( 'Leave blank to auto-estimate from the post content. Applies to every card.', 'mokshya' ),
+									value: attributes.readTimeOverride,
+									onChange: function ( value ) {
+										setAttributes( { readTimeOverride: value } );
+									},
+							  } )
+							: null
 					)
 				),
 				el(
