@@ -29,6 +29,16 @@ function mokshya_register_blocks() {
 		true
 	);
 
+	$cta_dir = MOKSHYA_THEME_DIR . '/blocks/cta';
+
+	wp_register_script(
+		'mokshya-cta-editor',
+		MOKSHYA_THEME_URI . '/blocks/cta/index.js',
+		array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n' ),
+		filemtime( $cta_dir . '/index.js' ),
+		true
+	);
+
 	wp_register_style(
 		'mokshya-featured-post-style',
 		MOKSHYA_THEME_URI . '/blocks/featured-post/style.css',
@@ -41,9 +51,16 @@ function mokshya_register_blocks() {
 		array(),
 		MOKSHYA_VERSION
 	);
+	wp_register_style(
+		'mokshya-cta-style',
+		MOKSHYA_THEME_URI . '/blocks/cta/style.css',
+		array(),
+		filemtime( $cta_dir . '/style.css' )
+	);
 
 	register_block_type( $featured_post_dir );
 	register_block_type( MOKSHYA_THEME_DIR . '/blocks/hero-block' );
+	register_block_type( $cta_dir );
 }
 add_action( 'init', 'mokshya_register_blocks' );
 

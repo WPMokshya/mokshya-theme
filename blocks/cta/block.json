@@ -1,0 +1,101 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mokshya/cta",
+	"title": "CTA",
+	"category": "mokshya-blocks",
+	"icon": "megaphone",
+	"description": "A prominent call-to-action section with a heading, optional subtext, and one or two buttons. Use it to close out a page or post, or to break up long content.",
+	"keywords": [ "cta", "call to action", "button", "banner" ],
+	"textdomain": "mokshya",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"anchor": true
+	},
+	"attributes": {
+		"layout": {
+			"type": "string",
+			"default": "centered"
+		},
+		"heading": {
+			"type": "string",
+			"default": "Ready to start your next project?"
+		},
+		"showSubtext": {
+			"type": "boolean",
+			"default": true
+		},
+		"subtext": {
+			"type": "string",
+			"default": "Let's talk about how we can bring your ideas to life."
+		},
+		"buttonText": {
+			"type": "string",
+			"default": "Get in touch"
+		},
+		"buttonUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonNewTab": {
+			"type": "boolean",
+			"default": false
+		},
+		"buttonStyle": {
+			"type": "string",
+			"default": "filled"
+		},
+		"showSecondaryButton": {
+			"type": "boolean",
+			"default": false
+		},
+		"secondaryButtonText": {
+			"type": "string",
+			"default": "Learn more"
+		},
+		"secondaryButtonUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"secondaryButtonNewTab": {
+			"type": "boolean",
+			"default": false
+		},
+		"backgroundStyle": {
+			"type": "string",
+			"default": "subtle"
+		},
+		"backgroundImageUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"backgroundImageId": {
+			"type": "number",
+			"default": 0
+		},
+		"useScrim": {
+			"type": "boolean",
+			"default": true
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0
+		},
+		"imageAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"imagePosition": {
+			"type": "string",
+			"default": "right"
+		}
+	},
+	"editorScript": "mokshya-cta-editor",
+	"style": "mokshya-cta-style",
+	"render": "file:./render.php"
+}
