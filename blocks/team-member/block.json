@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mokshya/team-member",
+	"title": "Team Member",
+	"category": "mokshya-blocks",
+	"parent": [ "mokshya/team-members" ],
+	"icon": "admin-users",
+	"description": "A single team member's photo, name, role, bio and social links. Only available inside the Team Members block.",
+	"keywords": [ "team", "member", "staff", "person", "bio", "profile" ],
+	"textdomain": "mokshya",
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"align": false
+	},
+	"attributes": {
+		"photoId": {
+			"type": "number",
+			"default": 0
+		},
+		"photoUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"photoAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"name": {
+			"type": "string",
+			"default": ""
+		},
+		"role": {
+			"type": "string",
+			"default": ""
+		},
+		"showBio": {
+			"type": "boolean",
+			"default": true
+		},
+		"bio": {
+			"type": "string",
+			"default": ""
+		},
+		"showSocial": {
+			"type": "boolean",
+			"default": true
+		},
+		"socialLinks": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	},
+	"editorScript": "mokshya-team-member-editor",
+	"style": "mokshya-team-member-style",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,48 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mokshya/team-members",
+	"title": "Team Members",
+	"category": "mokshya-blocks",
+	"icon": "groups",
+	"description": "A section listing team members as photo, name, role and link cards, in a grid, list or compact layout.",
+	"keywords": [ "team", "staff", "people", "about", "members" ],
+	"textdomain": "mokshya",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"layout": {
+			"type": "string",
+			"default": "grid"
+		},
+		"columns": {
+			"type": "number",
+			"default": 3
+		},
+		"gap": {
+			"type": "string",
+			"default": "lg"
+		},
+		"showHeading": {
+			"type": "boolean",
+			"default": true
+		},
+		"heading": {
+			"type": "string",
+			"default": "Our Team"
+		},
+		"cardStyle": {
+			"type": "string",
+			"default": "bordered"
+		},
+		"photoShape": {
+			"type": "string",
+			"default": "rounded"
+		}
+	},
+	"editorScript": "mokshya-team-members-editor",
+	"style": "mokshya-team-members-style",
+	"render": "file:./render.php"
+}
