@@ -1,0 +1,59 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mokshya/testimonial",
+	"title": "Testimonial",
+	"category": "mokshya-blocks",
+	"icon": "format-quote",
+	"description": "A responsive slider of customer testimonials with quotes, author details, avatars, and ratings.",
+	"keywords": [ "testimonial", "quote", "review", "customer" ],
+	"textdomain": "mokshya",
+	"supports": {
+		"align": [ "wide" ],
+		"anchor": true,
+		"html": false
+	},
+	"attributes": {
+		"testimonials": {
+			"type": "array",
+			"default": [
+				{
+					"quote": "Mokshya helped us turn a complicated idea into a clear, memorable experience.",
+					"authorName": "Alex Morgan",
+					"authorRole": "Founder, Northstar Studio",
+					"imageUrl": "",
+					"imageId": 0,
+					"rating": 5
+				},
+				{
+					"quote": "The new site gives our work the confidence and clarity it deserves.",
+					"authorName": "Jamie Lee",
+					"authorRole": "Creative Director, Field Notes",
+					"imageUrl": "",
+					"imageId": 0,
+					"rating": 5
+				},
+				{
+					"quote": "A thoughtful process, a polished result, and a team that listened at every step.",
+					"authorName": "Taylor Reed",
+					"authorRole": "Marketing Lead, Common Ground",
+					"imageUrl": "",
+					"imageId": 0,
+					"rating": 5
+				}
+			]
+		},
+		"numberToShow": {
+			"type": "number",
+			"default": 3
+		},
+		"textAlign": {
+			"type": "string",
+			"default": "center"
+		}
+	},
+	"editorScript": "mokshya-testimonial-editor",
+	"style": "mokshya-testimonial-style",
+	"viewScript": "mokshya-testimonial-view",
+	"render": "file:./render.php"
+}
