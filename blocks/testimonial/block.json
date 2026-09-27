@@ -14,6 +14,14 @@
 		"html": false
 	},
 	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"description": {
+			"type": "string",
+			"default": ""
+		},
 		"testimonials": {
 			"type": "array",
 			"default": [
