@@ -61,6 +61,22 @@
 					{},
 					el(
 						PanelBody,
+						{ title: __( 'Section Header', 'mokshya' ), initialOpen: true },
+						el( TextControl, {
+							label: __( 'Title', 'mokshya' ),
+							value: attributes.title,
+							help: __( 'Optional heading displayed above the testimonials.', 'mokshya' ),
+							onChange: function ( value ) { setAttributes( { title: value } ); },
+						} ),
+						el( TextareaControl, {
+							label: __( 'Description', 'mokshya' ),
+							value: attributes.description,
+							help: __( 'Optional supporting text displayed below the title.', 'mokshya' ),
+							onChange: function ( value ) { setAttributes( { description: value } ); },
+						} )
+					),
+					el(
+						PanelBody,
 						{ title: __( 'Slider', 'mokshya' ), initialOpen: true },
 						el( RangeControl, {
 							label: __( 'Testimonials Visible at Once', 'mokshya' ),

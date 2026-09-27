@@ -10,6 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $text_align = isset( $attributes['textAlign'] ) ? $attributes['textAlign'] : 'center';
+$title      = isset( $attributes['title'] ) ? trim( $attributes['title'] ) : '';
+$description = isset( $attributes['description'] ) ? trim( $attributes['description'] ) : '';
 $number_to_show = isset( $attributes['numberToShow'] ) ? min( 4, max( 1, absint( $attributes['numberToShow'] ) ) ) : 1;
 
 $testimonials = isset( $attributes['testimonials'] ) && is_array( $attributes['testimonials'] ) ? $attributes['testimonials'] : array();
@@ -40,6 +42,12 @@ $wrapper_attributes = get_block_wrapper_attributes(
 );
 ?>
 <div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
+	<?php if ( $title || $description ) : ?>
+		<header class="testimonial-block__header">
+			<?php if ( $title ) : ?><h2 class="testimonial-block__title"><?php echo esc_html( $title ); ?></h2><?php endif; ?>
+			<?php if ( $description ) : ?><div class="testimonial-block__description"><?php echo nl2br( wp_kses_post( $description ) ); ?></div><?php endif; ?>
+		</header>
+	<?php endif; ?>
 	<div class="testimonial-block__viewport">
 		<div class="testimonial-block__track">
 			<?php foreach ( $testimonials as $index => $testimonial ) :
