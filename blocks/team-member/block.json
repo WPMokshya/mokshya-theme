@@ -1,0 +1,48 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mokshya/team-member",
+	"title": "Team Member",
+	"category": "mokshya-blocks",
+	"icon": "businessperson",
+	"description": "A minimal team member profile.",
+	"keywords": [ "team", "person", "member", "staff" ],
+	"textdomain": "mokshya",
+	"supports": {
+		"html": false,
+		"align": [ "wide" ]
+	},
+	"attributes": {
+		"teamMembers": {
+			"type": "array",
+			"default": []
+		},
+		"cardLayout": {
+			"type": "string",
+			"default": "horizontal"
+		},
+		"name": {
+			"type": "string",
+			"default": "Team Member"
+		},
+		"role": {
+			"type": "string",
+			"default": "Role"
+		},
+		"bio": {
+			"type": "string",
+			"default": ""
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0
+		}
+	},
+	"editorScript": "mokshya-team-member-editor",
+	"style": "mokshya-team-member-style",
+	"render": "file:./render.php"
+}
