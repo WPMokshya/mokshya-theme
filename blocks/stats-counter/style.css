@@ -1,0 +1,120 @@
+.stats-counter-block {
+	--stats-counter-ink: #1a1a1a;
+	--stats-counter-muted: #6f6a63;
+	--stats-counter-accent: #c4622d;
+	display: grid;
+	grid-template-columns: repeat( 3, minmax( 0, 1fr ) );
+	gap: 1px;
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	background: #e4d8ca;
+	border: 1px solid #e4d8ca;
+	padding-top: var( --stats-counter-padding-top, 3rem );
+	padding-bottom: var( --stats-counter-padding-bottom, 3rem );
+}
+
+.stats-counter-block__item {
+	min-width: 0;
+	padding: clamp( 1.5rem, 4vw, 3rem ) clamp( 1rem, 3vw, 2rem );
+	background: #fff;
+	text-align: center;
+}
+
+.stats-counter-block__value {
+	margin: 0 0 0.65rem;
+	color: var( --stats-counter-accent );
+	font-family: Georgia, serif;
+	font-size: clamp( 2.5rem, 6vw, 4.5rem );
+	font-weight: 700;
+	line-height: 0.95;
+}
+
+.stats-counter-block__label {
+	margin: 0;
+	color: var( --stats-counter-ink );
+	font-size: 1rem;
+	line-height: 1.3;
+}
+
+.stats-counter-block__description {
+	max-width: 28ch;
+	margin: 0.6rem auto 0;
+	color: var( --stats-counter-muted );
+	font-size: 0.875rem;
+	line-height: 1.5;
+}
+
+@media ( max-width: 700px ) {
+	.stats-counter-block {
+		grid-template-columns: 1fr;
+	}
+}
+
+.stats-counter-block--minimal {
+	display: flex;
+	flex-wrap: wrap;
+	gap: clamp( 1.5rem, 4vw, 3rem );
+	background: transparent;
+	border: none;
+}
+
+.stats-counter-block--minimal .stats-counter-block__item {
+	flex: 1 1 200px;
+	padding: 0;
+	background: transparent;
+	text-align: center;
+}
+
+.stats-counter-block--minimal .stats-counter-block__value {
+	position: relative;
+	display: inline-block;
+	padding-bottom: 0.5rem;
+}
+
+.stats-counter-block--minimal .stats-counter-block__value::after {
+	content: '';
+	position: absolute;
+	left: 50%;
+	bottom: 0;
+	width: 2.5rem;
+	height: 3px;
+	transform: translateX( -50% );
+	background: var( --stats-counter-accent );
+}
+
+.stats-counter-block--minimal .stats-counter-block__description {
+	margin: 0.6rem auto 0;
+}
+
+.stats-counter-design-picker {
+	display: flex;
+	gap: 0.75rem;
+}
+
+.stats-counter-design-picker__option {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.4rem;
+	height: auto;
+	padding: 0.5rem;
+	border: 1px solid #ddd;
+	border-radius: 2px;
+}
+
+.stats-counter-design-picker__option.is-selected {
+	border-color: var( --wp-admin-theme-color, #007cba );
+	box-shadow: 0 0 0 1px var( --wp-admin-theme-color, #007cba );
+}
+
+.stats-counter-design-picker__option svg {
+	display: block;
+	border: 1px solid #e0e0e0;
+}
+
+.stats-counter-design-picker__label {
+	font-size: 0.75rem;
+}
+
+

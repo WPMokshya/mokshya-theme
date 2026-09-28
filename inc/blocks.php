@@ -16,6 +16,7 @@ function mokshya_register_blocks() {
 	$featured_post_dir = MOKSHYA_THEME_DIR . '/blocks/featured-post';
 	$testimonial_dir    = MOKSHYA_THEME_DIR . '/blocks/testimonial';
 	$team_member_dir    = MOKSHYA_THEME_DIR . '/blocks/team-member';
+	$stats_counter_dir  = MOKSHYA_THEME_DIR . '/blocks/stats-counter';
 
 	wp_register_script(
 		'mokshya-featured-post-editor',
@@ -51,6 +52,13 @@ function mokshya_register_blocks() {
 		filemtime( $team_member_dir . '/index.js' ),
 		true
 	);
+	wp_register_script(
+		'mokshya-stats-counter-editor',
+		MOKSHYA_THEME_URI . '/blocks/stats-counter/index.js',
+		array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-server-side-render' ),
+		filemtime( $stats_counter_dir . '/index.js' ),
+		true
+	);
 
 	wp_register_style(
 		'mokshya-featured-post-style',
@@ -76,11 +84,18 @@ function mokshya_register_blocks() {
 		array(),
 		filemtime( $team_member_dir . '/style.css' )
 	);
+	wp_register_style(
+		'mokshya-stats-counter-style',
+		MOKSHYA_THEME_URI . '/blocks/stats-counter/style.css',
+		array(),
+		filemtime( $stats_counter_dir . '/style.css' )
+	);
 
 	register_block_type( $featured_post_dir );
 	register_block_type( MOKSHYA_THEME_DIR . '/blocks/hero-block' );
 	register_block_type( $testimonial_dir );
 	register_block_type( $team_member_dir );
+	register_block_type( $stats_counter_dir );
 }
 add_action( 'init', 'mokshya_register_blocks' );
 
