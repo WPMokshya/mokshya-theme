@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mokshya/slider-slide",
+	"title": "Slider Slide",
+	"category": "mokshya-blocks",
+	"icon": "format-image",
+	"description": "A single media-and-caption slide for use inside the Slider block.",
+	"keywords": [ "slide", "slider", "carousel", "media" ],
+	"textdomain": "mokshya",
+	"parent": [ "mokshya/slider" ],
+	"usesContext": [ "mokshya/sliderStyle" ],
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+		"mediaId": { "type": "number", "default": 0 },
+		"mediaUrl": { "type": "string", "default": "" },
+		"mediaAlt": { "type": "string", "default": "" },
+		"mediaType": { "type": "string", "default": "image" },
+		"caption": { "type": "string", "default": "" },
+		"ctaText": { "type": "string", "default": "" },
+		"ctaUrl": { "type": "string", "default": "" }
+	},
+	"editorScript": "mokshya-slider-slide-editor",
+	"style": "mokshya-slider-slide-style",
+	"render": "file:./render.php"
+}

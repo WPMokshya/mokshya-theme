@@ -1,0 +1,104 @@
+.slider-slide-block {
+	--ss-bg-surface: #ffffff;
+	--ss-bg-subtle: #faf7f2;
+	--ss-text-primary: #1a1a1a;
+	--ss-accent: #c4622d;
+	--ss-accent-hover: #a34f22;
+	--ss-border: #e4ded2;
+
+	--ss-space-2: 8px;
+	--ss-space-3: 16px;
+	--ss-space-4: 24px;
+
+	--ss-radius-sm: 4px;
+	--ss-radius-full: 999px;
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	background-color: var( --ss-bg-subtle );
+	border-radius: var( --ss-radius-sm );
+	overflow: hidden;
+}
+
+.slider-slide-block__media {
+	position: relative;
+	flex: 1 1 auto;
+	min-height: 220px;
+	background-color: var( --ss-bg-subtle );
+	overflow: hidden;
+}
+
+.slider-slide-block__image,
+.slider-slide-block__video {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.slider-slide-block__image--placeholder {
+	object-fit: contain;
+	padding: var( --ss-space-4 );
+}
+
+.slider-slide-block__caption-wrap {
+	padding: var( --ss-space-3 ) var( --ss-space-4 );
+	background-color: var( --ss-bg-surface );
+	border-top: 1px solid var( --ss-border );
+}
+
+.slider-slide-block__caption {
+	margin: 0 0 var( --ss-space-2 );
+	color: var( --ss-text-primary );
+	font-size: 0.9375rem;
+	line-height: 1.5;
+}
+
+.slider-slide-block__cta {
+	display: inline-flex;
+	align-items: center;
+	padding: var( --ss-space-2 ) var( --ss-space-3 );
+	border-radius: var( --ss-radius-full );
+	background-color: var( --ss-accent );
+	color: #fff;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	text-decoration: none;
+	transition: background-color 0.2s ease;
+}
+
+.slider-slide-block__cta:hover,
+.slider-slide-block__cta:focus {
+	background-color: var( --ss-accent-hover );
+}
+
+/* Full-width variant: caption/CTA overlay the media with a gradient scrim for contrast. */
+.slider-slide-block--overlay {
+	color: #fff;
+}
+
+.slider-slide-block--overlay .slider-slide-block__media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient( to top, rgba( 0, 0, 0, 0.75 ) 0%, rgba( 0, 0, 0, 0.35 ) 45%, rgba( 0, 0, 0, 0 ) 75% );
+	pointer-events: none;
+}
+
+.slider-slide-block--overlay .slider-slide-block__caption-wrap {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: none;
+	border-top: none;
+	padding: var( --ss-space-4 ) var( --ss-space-4 ) calc( var( --ss-space-4 ) * 1.5 );
+}
+
+.slider-slide-block--overlay .slider-slide-block__caption {
+	color: #fff;
+	font-size: 1.0625rem;
+	max-width: 46em;
+}

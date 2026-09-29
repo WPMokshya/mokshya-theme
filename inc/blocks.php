@@ -14,9 +14,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function mokshya_register_blocks() {
 	$featured_post_dir = MOKSHYA_THEME_DIR . '/blocks/featured-post';
-	$testimonial_dir    = MOKSHYA_THEME_DIR . '/blocks/testimonial';
-	$team_member_dir    = MOKSHYA_THEME_DIR . '/blocks/team-member';
-	$stats_counter_dir  = MOKSHYA_THEME_DIR . '/blocks/stats-counter';
+	$testimonial_dir   = MOKSHYA_THEME_DIR . '/blocks/testimonial';
+	$team_member_dir   = MOKSHYA_THEME_DIR . '/blocks/team-member';
+	$stats_counter_dir = MOKSHYA_THEME_DIR . '/blocks/stats-counter';
+	$slider_dir        = MOKSHYA_THEME_DIR . '/blocks/slider';
+	$slider_slide_dir  = MOKSHYA_THEME_DIR . '/blocks/slider-slide';
 
 	wp_register_script(
 		'mokshya-featured-post-editor',
@@ -59,6 +61,25 @@ function mokshya_register_blocks() {
 		filemtime( $stats_counter_dir . '/index.js' ),
 		true
 	);
+	wp_register_script(
+		'mokshya-slider-editor',
+		MOKSHYA_THEME_URI . '/blocks/slider/index.js',
+		array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-data' ),
+		filemtime( $slider_dir . '/index.js' ),
+	);
+	wp_register_script(
+		'mokshya-slider-slide-editor',
+		MOKSHYA_THEME_URI . '/blocks/slider-slide/index.js',
+		array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-server-side-render' ),
+		filemtime( $slider_slide_dir . '/index.js' ),
+	);
+	wp_register_script(
+		'mokshya-slider-view',
+		MOKSHYA_THEME_URI . '/blocks/slider/view.js',
+		array(),
+		filemtime( $slider_dir . '/view.js' ),
+		true
+	);
 
 	wp_register_style(
 		'mokshya-featured-post-style',
@@ -90,12 +111,32 @@ function mokshya_register_blocks() {
 		array(),
 		filemtime( $stats_counter_dir . '/style.css' )
 	);
+	wp_register_style(
+		'mokshya-slider-style',
+		MOKSHYA_THEME_URI . '/blocks/slider/style.css',
+		array(),
+		filemtime( $slider_dir . '/style.css' )
+	);
+	wp_register_style(
+		'mokshya-slider-editor-style',
+		MOKSHYA_THEME_URI . '/blocks/slider/editor.css',
+		array( 'mokshya-slider-style', 'wp-edit-blocks' ),
+		filemtime( $slider_dir . '/editor.css' )
+	);
+	wp_register_style(
+		'mokshya-slider-slide-style',
+		MOKSHYA_THEME_URI . '/blocks/slider-slide/style.css',
+		array(),
+		filemtime( $slider_slide_dir . '/style.css' )
+	);
 
 	register_block_type( $featured_post_dir );
 	register_block_type( MOKSHYA_THEME_DIR . '/blocks/hero-block' );
 	register_block_type( $testimonial_dir );
 	register_block_type( $team_member_dir );
 	register_block_type( $stats_counter_dir );
+	register_block_type( $slider_dir );
+	register_block_type( $slider_slide_dir );
 }
 add_action( 'init', 'mokshya_register_blocks' );
 
