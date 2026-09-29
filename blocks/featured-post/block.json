@@ -4,15 +4,19 @@
 	"name": "mokshya/featured-post",
 	"title": "Featured Post",
 	"category": "mokshya-blocks",
-	"icon": "grid-view",
-	"description": "A featured posts section: one large featured post followed by additional posts in an alternating left/right list. Optionally filter by category or author.",
-	"keywords": [ "post", "featured", "related posts", "blog", "latest posts", "query" ],
+	"icon": "admin-post",
+	"description": "A grid of post cards, auto-populated from the site's posts. Optionally filter by category or author. Use it in grids, feed lists, or related-posts sections.",
+	"keywords": [ "post", "featured", "card", "related posts", "blog", "query" ],
 	"textdomain": "mokshya",
 	"supports": {
 		"html": false,
 		"align": [ "wide" ]
 	},
 	"attributes": {
+		"postsToShow": {
+			"type": "number",
+			"default": 4
+		},
 		"categoryId": {
 			"type": "number",
 			"default": 0
@@ -21,9 +25,13 @@
 			"type": "number",
 			"default": 0
 		},
-		"postsToShow": {
-			"type": "number",
-			"default": 5
+		"layout": {
+			"type": "string",
+			"default": "image-top"
+		},
+		"featureFirstPost": {
+			"type": "boolean",
+			"default": false
 		},
 		"showCategory": {
 			"type": "boolean",
@@ -48,6 +56,10 @@
 		"showReadTime": {
 			"type": "boolean",
 			"default": false
+		},
+		"readTimeOverride": {
+			"type": "string",
+			"default": ""
 		}
 	},
 	"editorScript": "mokshya-featured-post-editor",

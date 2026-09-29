@@ -2,8 +2,9 @@
 /**
  * Server-side render for the mokshya/featured-post block.
  *
- * Queries the site's posts and renders one large featured post followed by
- * the remaining posts in an alternating left/right list.
+ * Queries the site's posts and renders each as a card in a grid (or a
+ * stacked list for the Image Left layout), using the selected layout:
+ * image-top, image-left, or text-only.
  *
  * @var array $attributes Block attributes.
  */
@@ -12,16 +13,29 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+$posts_to_show = isset( $attributes['postsToShow'] ) ? max( 1, absint( $attributes['postsToShow'] ) ) : 4;
 $category_id   = isset( $attributes['categoryId'] ) ? absint( $attributes['categoryId'] ) : 0;
 $author_id     = isset( $attributes['authorId'] ) ? absint( $attributes['authorId'] ) : 0;
-$posts_to_show = isset( $attributes['postsToShow'] ) ? max( 1, absint( $attributes['postsToShow'] ) ) : 5;
 
-$show_category     = ! empty( $attributes['showCategory'] );
-$show_excerpt       = ! empty( $attributes['showExcerpt'] );
-$show_date          = ! empty( $attributes['showDate'] );
-$show_author        = ! empty( $attributes['showAuthor'] );
-$show_author_avatar = ! empty( $attributes['showAuthorAvatar'] );
-$show_read_time     = ! empty( $attributes['showReadTime'] );
+$layout = isset( $attributes['layout'] ) ? $attributes['layout'] : 'image-top';
+if ( ! in_array( $layout, array( 'image-top', 'image-left', 'text-only' ), true ) ) {
+	$layout = 'image-top';
+}
+
+$show_category      = ! empty( $attributes['showCategory'] );
+$show_excerpt        = ! empty( $attributes['showExcerpt'] );
+$show_date           = ! empty( $attributes['showDate'] );
+$show_author         = ! empty( $attributes['showAuthor'] );
+$show_author_avatar  = ! empty( $attributes['showAuthorAvatar'] );
+$show_read_time      = ! empty( $attributes['showReadTime'] );
+$read_time_override  = isset( $attributes['readTimeOverride'] ) ? trim( wp_strip_all_tags( $attributes['readTimeOverride'] ) ) : '';
+$feature_first_post  = ! empty( $attributes['featureFirstPost'] );
+
+$show_media = ( 'text-only' !== $layout );
+
+$wrapper_attributes = get_block_wrapper_attributes(
+	array( 'class' => 'featured-post-block featured-post-block--' . sanitize_html_class( $layout ) )
+);
 
 $query_args = array(
 	'post_type'           => 'post',
@@ -41,8 +55,7 @@ if ( $author_id ) {
 	$query_args['author'] = $author_id;
 }
 
-$featured_query      = new WP_Query( $query_args );
-$wrapper_attributes  = get_block_wrapper_attributes( array( 'class' => 'featured-post-block' ) );
+$featured_query = new WP_Query( $query_args );
 
 if ( ! $featured_query->have_posts() ) {
 	?>
@@ -57,16 +70,10 @@ if ( ! $featured_query->have_posts() ) {
  * Renders a single post card. Defined as a local closure (rather than a
  * named function) so this file is safe to include more than once per page.
  */
-$render_featured_post_card = function ( $card_post, $item_layout ) use ( $show_category, $show_excerpt, $show_date, $show_author, $show_author_avatar, $show_read_time ) {
+$render_featured_post_card = function ( $card_post, $is_featured = false ) use ( $show_media, $show_category, $show_excerpt, $show_date, $show_author, $show_author_avatar, $show_read_time, $read_time_override ) {
 	$permalink    = get_permalink( $card_post );
 	$thumbnail_id = get_post_thumbnail_id( $card_post );
 	$has_image    = (bool) $thumbnail_id;
-	$is_featured  = ( 'image-top' === $item_layout );
-
-	$classes = array( 'featured-post-block__item', 'featured-post-block__item--' . sanitize_html_class( $item_layout ) );
-	if ( $has_image ) {
-		$classes[] = 'featured-post-block__item--has-image';
-	}
 
 	$title = get_the_title( $card_post );
 
@@ -81,28 +88,35 @@ $render_featured_post_card = function ( $card_post, $item_layout ) use ( $show_c
 
 	$author_id_field = $card_post->post_author;
 	$author_name     = $show_author ? get_the_author_meta( 'display_name', $author_id_field ) : '';
-	$author_avatar   = $show_author && $show_author_avatar ? get_avatar( $author_id_field, 40, '', $author_name ) : '';
+	$author_avatar   = $show_author && $show_author_avatar
+		? get_avatar( $author_id_field, 40, '', $author_name, array( 'class' => 'featured-post-block__avatar' ) )
+		: '';
 
-	$read_time_text = $show_read_time ? mokshya_featured_post_read_time( $card_post ) : '';
-
-	if ( $has_image ) {
-		$image_html = get_the_post_thumbnail(
-			$card_post,
-			'mokshya-thumbnail',
-			array(
-				'class' => 'featured-post-block__image',
-				'alt'   => esc_attr( wp_strip_all_tags( $title ) ),
-			)
-		);
-	} else {
-		$image_html = '<img class="featured-post-block__image featured-post-block__image--placeholder" src="' . esc_url( MOKSHYA_THEME_URI . '/assets/images/image.png' ) . '" alt="" />';
+	$read_time_text = '';
+	if ( $show_read_time ) {
+		$read_time_text = $read_time_override ? $read_time_override : mokshya_featured_post_read_time( $card_post );
 	}
 
-	$media_html = '<div class="featured-post-block__media">' . $image_html . '</div>';
+	$media_html = '';
+	if ( $show_media ) {
+		if ( $has_image ) {
+			$image_html = get_the_post_thumbnail(
+				$card_post,
+				'mokshya-thumbnail',
+				array(
+					'class' => 'featured-post-block__image',
+					'alt'   => esc_attr( wp_strip_all_tags( $title ) ),
+				)
+			);
+		} else {
+			$image_html = '<img class="featured-post-block__image featured-post-block__image--placeholder" src="' . esc_url( MOKSHYA_THEME_URI . '/assets/images/image.png' ) . '" alt="" />';
+		}
+		$media_html = '<div class="featured-post-block__media">' . $image_html . '</div>';
+	}
 
-	$content_html  = '<div class="featured-post-block__content">';
+	$content_html = '<div class="featured-post-block__content">';
 	if ( $show_category && $category_text ) {
-		$content_html .= '<span class="featured-post-block__category" style="--featured-post-category-color: ' . esc_attr( $category_color ) . ';">' . esc_html( $category_text ) . '</span>';
+		$content_html .= '<span class="featured-post-block__category" style="--featured-post-category-color: ' . esc_attr( $category_color ) . ';"><span class="featured-post-block__category-dot"></span>' . esc_html( $category_text ) . '</span>';
 	}
 	$content_html .= '<h3 class="featured-post-block__title">' . esc_html( $title ) . '</h3>';
 	if ( $show_excerpt && $excerpt ) {
@@ -123,14 +137,16 @@ $render_featured_post_card = function ( $card_post, $item_layout ) use ( $show_c
 	}
 	$content_html .= '</div>';
 
-	// Featured card reads ribbon → content → image; list rows read image → content (mirrored via CSS for image-right).
-	$inner_html = $is_featured
-		? '<span class="featured-post-block__ribbon">' . esc_html__( 'Featured', 'mokshya' ) . '</span>' . $content_html . $media_html
-		: $media_html . $content_html;
+	$inner_html = $media_html . $content_html;
+
+	$item_class = 'featured-post-block__item';
+	if ( $is_featured ) {
+		$item_class .= ' featured-post-block__item--featured';
+	}
 
 	ob_start();
 	?>
-	<article class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>">
+	<article class="<?php echo esc_attr( $item_class ); ?>">
 		<a class="featured-post-block__link" href="<?php echo esc_url( $permalink ); ?>">
 			<?php echo $inner_html; // phpcs:ignore WordPress.Security.EscapeOutput ?>
 		</a>
@@ -139,22 +155,20 @@ $render_featured_post_card = function ( $card_post, $item_layout ) use ( $show_c
 	return ob_get_clean();
 };
 
-$posts         = $featured_query->posts;
-$featured_post = array_shift( $posts );
+$card_posts = $featured_query->posts;
 
-$list_items_html = '';
-foreach ( $posts as $index => $list_post ) {
-	$item_layout       = ( 0 === $index % 2 ) ? 'image-left' : 'image-right';
-	$list_items_html  .= $render_featured_post_card( $list_post, $item_layout );
+$items_html = '';
+if ( $feature_first_post && ! empty( $card_posts ) ) {
+	$featured_card_post = array_shift( $card_posts );
+	$items_html         = $render_featured_post_card( $featured_card_post, true );
 }
+foreach ( $card_posts as $card_post ) {
+	$items_html .= $render_featured_post_card( $card_post );
+}
+
 ?>
 <div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
-	<div class="featured-post-block__featured">
-		<?php echo $render_featured_post_card( $featured_post, 'image-top' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+	<div class="featured-post-block__grid">
+		<?php echo $items_html; // phpcs:ignore WordPress.Security.EscapeOutput ?>
 	</div>
-	<?php if ( $list_items_html ) : ?>
-		<div class="featured-post-block__list">
-			<?php echo $list_items_html; // phpcs:ignore WordPress.Security.EscapeOutput ?>
-		</div>
-	<?php endif; ?>
 </div>
