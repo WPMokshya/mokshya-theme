@@ -4,42 +4,55 @@
 	"name": "mokshya/team-member",
 	"title": "Team Member",
 	"category": "mokshya-blocks",
-	"icon": "businessperson",
-	"description": "A minimal team member profile.",
-	"keywords": [ "team", "person", "member", "staff" ],
+	"parent": [ "mokshya/team-members" ],
+	"icon": "admin-users",
+	"description": "A single team member's photo, name, role, bio and social links. Only available inside the Team Members block.",
+	"keywords": [ "team", "member", "staff", "person", "bio", "profile" ],
 	"textdomain": "mokshya",
 	"supports": {
 		"html": false,
-		"align": [ "wide" ]
+		"reusable": false,
+		"align": false
 	},
 	"attributes": {
-		"teamMembers": {
-			"type": "array",
-			"default": []
+		"photoId": {
+			"type": "number",
+			"default": 0
 		},
-		"cardLayout": {
+		"photoUrl": {
 			"type": "string",
-			"default": "horizontal"
+			"default": ""
+		},
+		"photoAlt": {
+			"type": "string",
+			"default": ""
 		},
 		"name": {
 			"type": "string",
-			"default": "Team Member"
+			"default": ""
 		},
 		"role": {
 			"type": "string",
-			"default": "Role"
+			"default": ""
+		},
+		"showBio": {
+			"type": "boolean",
+			"default": true
 		},
 		"bio": {
 			"type": "string",
 			"default": ""
 		},
-		"imageUrl": {
-			"type": "string",
-			"default": ""
+		"showSocial": {
+			"type": "boolean",
+			"default": true
 		},
-		"imageId": {
-			"type": "number",
-			"default": 0
+		"socialLinks": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
 		}
 	},
 	"editorScript": "mokshya-team-member-editor",
