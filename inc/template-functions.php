@@ -10,27 +10,45 @@ if (!defined('ABSPATH')) {
 }
 
 /**
+ * Get the sidebar layout for the current page, falling back to the
+ * global default when no page-type override is set
+ */
+function mokshya_get_sidebar_layout() {
+    $default_layout = get_theme_mod('mokshya_layout', 'right-sidebar');
+
+    if (is_front_page() && !is_home()) {
+        $context_setting = 'mokshya_sidebar_front_page';
+    } elseif (is_home()) {
+        $context_setting = 'mokshya_sidebar_blog';
+    } elseif (is_archive() || is_search()) {
+        $context_setting = 'mokshya_sidebar_archive';
+    } elseif (is_singular()) {
+        $context_setting = 'mokshya_sidebar_single';
+    } else {
+        $context_setting = '';
+    }
+
+    $context_layout = $context_setting ? get_theme_mod($context_setting, 'default') : 'default';
+
+    return ($context_layout === 'default') ? $default_layout : $context_layout;
+}
+
+/**
  * Check if sidebar should be displayed
  */
 function mokshya_display_sidebar() {
-    $layout = get_theme_mod('mokshya_layout', 'right-sidebar');
-    
     if (is_page_template('page-templates/full-width.php') || is_page_template('page-templates/blank.php')) {
         return false;
     }
-    
-    if ($layout === 'no-sidebar' || $layout === 'full-width') {
-        return false;
-    }
-    
-    return true;
+
+    return mokshya_get_sidebar_layout() !== 'no-sidebar';
 }
 
 /**
  * Body classes
  */
 function mokshya_body_classes($classes) {
-    $layout = get_theme_mod('mokshya_layout', 'right-sidebar');
+    $layout = mokshya_get_sidebar_layout();
     $classes[] = 'mokshya-layout-' . $layout;
     
     if (!mokshya_display_sidebar()) {
