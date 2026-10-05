@@ -53,7 +53,7 @@
     });
 
     // Back to Top Button
-    var backToTop = $('<button class="back-to-top"><i class="fa-solid fa-arrow-up"></i></button>');
+    var backToTop = $('<button class="back-to-top" type="button" aria-label="Back to top"><svg class="mokshya-icon mokshya-icon-arrow-up" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 7-7 7 7M12 4v16"></path></svg></button>');
     $('body').append(backToTop);
 
     $(window).on('scroll', function() {

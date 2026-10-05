@@ -175,11 +175,14 @@ header.sticky .site-branding .custom-logo {
 
     .menu-item-has-children {
       > a::before {
-        content: "\f107";
-        font-family: "Font Awesome 6 Free";
-        font-weight: 900;
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-right: 1px solid currentColor;
+        border-bottom: 1px solid currentColor;
         margin-left: 6px;
-        font-size: 0.75rem;
+        transform: translateY(-2px) rotate(45deg);
       }
 
       &:hover > .sub-menu {
@@ -190,6 +193,12 @@ header.sticky .site-branding .custom-logo {
 }
 
 // Shared: Header Search
+.mokshya-icon {
+  display: block;
+  width: 1em;
+  height: 1em;
+}
+
 .header-search {
   .search-form {
     display: flex;
