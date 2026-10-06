@@ -1,11 +1,17 @@
 @charset "UTF-8";
 /*
 Theme Name: Mokshya
-Theme URI:
+Theme URI: https://github.com/Sakarrr/mokshya-theme
 Author: Sakar
 Author URI: https://sakarshrestha.com.np/
-Descriptio: Free lightweight theme.
-Version: TBD
+Description: A free, lightweight, and customizable WordPress theme.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.6
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: mokshya
 */
 header.mokshya-header {
   position: sticky;
