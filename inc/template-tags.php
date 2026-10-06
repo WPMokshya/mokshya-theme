@@ -241,7 +241,7 @@ function mokshya_header_cart()
 ?>
     <div class="header-cart">
         <a href="<?php echo esc_url(wc_get_cart_url()); ?>" class="cart-icon">
-            <i class="fa-solid fa-shopping-cart"></i>
+            <?php echo mokshya_get_icon('cart'); ?>
             <span class="cart-count"><?php echo WC()->cart->get_cart_contents_count(); ?></span>
         </a>
     </div>

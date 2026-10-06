@@ -18,6 +18,22 @@ define('MOKSHYA_THEME_DIR', get_template_directory());
 define('MOKSHYA_THEME_URI', get_template_directory_uri());
 
 /**
+ * Return an inline icon SVG.
+ */
+function mokshya_get_icon($icon)
+{
+    $paths = array(
+        'cart' => '<path d="M3 3h2l.4 2M7 16h10l4-9H6.4M7 16 5.4 5M7 16l-1 2h12M9 21a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm9 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/>',
+        'arrow-up' => '<path d="m5 11 7-7 7 7M12 4v16"/>',
+    );
+
+    if (!isset($paths[$icon])) {
+        return '';
+    }
+
+    return '<svg class="mokshya-icon mokshya-icon-' . esc_attr($icon) . '" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' . $paths[$icon] . '</svg>';
+}
+/**
  * Theme Setup
  */
 function mokshya_theme_setup()
@@ -136,9 +152,6 @@ function mokshya_enqueue_scripts()
 
         wp_enqueue_style('mokshya-google-fonts', add_query_arg($query_args, 'https://fonts.googleapis.com/css'), array(), null);
     }
-
-    // Font Awesome
-    wp_enqueue_style('font-awesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css', array(), '6.5.2');
 
     // Main JavaScript
     wp_enqueue_script('mokshya-main', MOKSHYA_THEME_URI . '/assets/js/main.js', array('jquery'), MOKSHYA_VERSION, true);
