@@ -129,7 +129,7 @@ add_action('widgets_init', 'mokshya_woocommerce_widgets_init');
 function mokshya_woocommerce_cart_link() {
     ?>
     <a class="cart-contents" href="<?php echo esc_url(wc_get_cart_url()); ?>" title="<?php esc_attr_e('View your shopping cart', 'mokshya'); ?>">
-        <i class="fa-solid fa-shopping-cart"></i>
+        <?php echo mokshya_get_icon('cart'); ?>
         <span class="cart-count"><?php echo WC()->cart->get_cart_contents_count(); ?></span>
     </a>
     <?php

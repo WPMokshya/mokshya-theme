@@ -36,3 +36,7 @@ generated stylesheet to `style.css` in the theme root.
 
 Mokshya is distributed under the GNU General Public License v2 or later. See
 `readme.txt` for third-party resource credits and licensing details.
+
+## Icons
+
+The theme uses custom inline SVG icons for its interface controls. No third-party icon bundle or remote icon stylesheet is required.

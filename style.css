@@ -1,5 +1,5 @@
 @charset "UTF-8";
-/*
+/*!
 Theme Name: Mokshya
 Theme URI: https://github.com/Sakarrr/mokshya-theme
 Author: Sakar
@@ -12,6 +12,7 @@ Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: mokshya
+Tags: blog, one-column, two-columns, right-sidebar, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, block-patterns, wide-blocks
 */
 header.mokshya-header {
   position: sticky;
@@ -145,14 +146,23 @@ header.sticky .site-branding .custom-logo {
   display: none;
 }
 .primary-navigation .primary-menu .menu-item-has-children > a::before {
-  content: "\f107";
-  font-family: "Font Awesome 6 Free";
-  font-weight: 900;
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
   margin-left: 6px;
-  font-size: 0.75rem;
+  transform: translateY(-2px) rotate(45deg);
 }
 .primary-navigation .primary-menu .menu-item-has-children:hover > .sub-menu {
   display: block;
+}
+
+.mokshya-icon {
+  display: block;
+  width: 1em;
+  height: 1em;
 }
 
 .header-search .search-form {
