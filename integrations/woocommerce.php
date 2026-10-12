@@ -108,22 +108,6 @@ remove_action('woocommerce_after_main_content', 'woocommerce_output_content_wrap
 add_action('woocommerce_after_main_content', 'mokshya_woocommerce_wrapper_end', 10);
 
 /**
- * Register WooCommerce Sidebar
- */
-function mokshya_woocommerce_widgets_init() {
-    register_sidebar(array(
-        'name'          => __('Shop Sidebar', 'mokshya'),
-        'id'            => 'shop-sidebar',
-        'description'   => __('Add widgets here to appear in your shop sidebar.', 'mokshya'),
-        'before_widget' => '<section id="%1$s" class="widget %2$s">',
-        'after_widget'  => '</section>',
-        'before_title'  => '<h2 class="widget-title">',
-        'after_title'   => '</h2>',
-    ));
-}
-add_action('widgets_init', 'mokshya_woocommerce_widgets_init');
-
-/**
  * Add cart icon to header
  */
 function mokshya_woocommerce_cart_link() {

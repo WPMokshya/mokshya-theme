@@ -23,7 +23,7 @@ function mokshya_display_sidebar() {
         return false;
     }
     
-    return true;
+    return is_active_sidebar('sidebar-1');
 }
 
 /**
