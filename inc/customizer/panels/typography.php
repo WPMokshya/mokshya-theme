@@ -66,19 +66,13 @@ function mokshya_register_typography_settings($wp_customize) {
 }
 
 /**
- * Get Google Fonts
+ * Get bundled fonts
+ * Fixme: Add more fonts if needed
  */
 function mokshya_get_google_fonts() {
     return array(
         'Roboto'           => 'Roboto',
-        'Open Sans'        => 'Open Sans',
-        'Lato'             => 'Lato',
         'Montserrat'       => 'Montserrat',
-        'Poppins'          => 'Poppins',
-        'Raleway'          => 'Raleway',
-        'Ubuntu'           => 'Ubuntu',
-        'Nunito'           => 'Nunito',
-        'Playfair Display' => 'Playfair Display',
         'Merriweather'     => 'Merriweather',
     );
 }

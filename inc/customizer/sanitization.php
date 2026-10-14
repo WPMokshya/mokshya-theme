@@ -40,19 +40,12 @@ function mokshya_sanitize_html($html) {
 }
 
 /**
- * Sanitize Google Font
+ * Sanitize bundled font
  */
 function mokshya_sanitize_google_font($input) {
     $valid_fonts = array(
         'Roboto',
-        'Open Sans',
-        'Lato',
         'Montserrat',
-        'Poppins',
-        'Raleway',
-        'Ubuntu',
-        'Nunito',
-        'Playfair Display',
         'Merriweather',
     );
     
