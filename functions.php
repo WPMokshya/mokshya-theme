@@ -121,27 +121,6 @@ function mokshya_enqueue_scripts()
     // Main Stylesheet
     wp_enqueue_style('mokshya-style', get_stylesheet_uri(), array(), filemtime(get_stylesheet_directory() . '/style.css'));
 
-    // Google Fonts
-    $body_font = get_theme_mod('mokshya_body_font_family', 'Roboto');
-    $heading_font = get_theme_mod('mokshya_heading_font_family', 'Montserrat');
-
-    if ($body_font || $heading_font) {
-        $font_families = array();
-        if ($body_font) {
-            $font_families[] = $body_font . ':300,400,500,600,700';
-        }
-        if ($heading_font && $heading_font !== $body_font) {
-            $font_families[] = $heading_font . ':300,400,500,600,700';
-        }
-
-        $query_args = array(
-            'family'  => implode('|', $font_families),
-            'display' => 'swap',
-        );
-
-        wp_enqueue_style('mokshya-google-fonts', add_query_arg($query_args, 'https://fonts.googleapis.com/css'), array(), null);
-    }
-
     // Main JavaScript
     wp_enqueue_script('mokshya-main', MOKSHYA_THEME_URI . '/assets/js/main.js', array('jquery'), MOKSHYA_VERSION, true);
 
@@ -256,11 +235,6 @@ require_once MOKSHYA_THEME_DIR . '/inc/hooks.php';
 require_once MOKSHYA_THEME_DIR . '/inc/customizer/sanitization.php';
 require_once MOKSHYA_THEME_DIR . '/inc/customizer/settings.php';
 require_once MOKSHYA_THEME_DIR . '/inc/patterns.php';
-
-// Include WooCommerce integration if WooCommerce is active
-if (class_exists('WooCommerce')) {
-    require_once MOKSHYA_THEME_DIR . '/integrations/woocommerce.php';
-}
 
 /**
  * Remove unwanted WordPress features for performance

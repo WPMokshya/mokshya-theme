@@ -12,8 +12,8 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Mokshya is a free, lightweight, and customizable WordPress theme for blogs and
 small content-focused sites. It includes responsive layouts, multiple header
-layouts, Customizer controls for colors and typography, block patterns, widget
-areas, and optional WooCommerce support.
+layouts, Customizer controls for colors and typography, block patterns, and
+widget areas.
 
 == Frequently Asked Questions ==
 
@@ -22,10 +22,6 @@ areas, and optional WooCommerce support.
 Open Appearance > Customize in the WordPress dashboard. Mokshya provides
 controls for the header, blog layout, colors, buttons, page headers, and
 typography.
-
-= Does Mokshya support WooCommerce? =
-
-Yes. WooCommerce support is loaded when the WooCommerce plugin is active.
 
 = Where can I report a problem? =
 
