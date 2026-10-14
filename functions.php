@@ -231,7 +231,6 @@ add_action('wp_enqueue_scripts', 'mokshya_dynamic_css');
  */
 require_once MOKSHYA_THEME_DIR . '/inc/template-functions.php';
 require_once MOKSHYA_THEME_DIR . '/inc/template-tags.php';
-require_once MOKSHYA_THEME_DIR . '/inc/hooks.php';
 require_once MOKSHYA_THEME_DIR . '/inc/customizer/sanitization.php';
 require_once MOKSHYA_THEME_DIR . '/inc/customizer/settings.php';
 require_once MOKSHYA_THEME_DIR . '/inc/patterns.php';
