@@ -40,7 +40,6 @@ function mokshya_site_branding()
     </div>
 <?php
 }
-
 /**
  * Display primary navigation
  */
@@ -59,7 +58,6 @@ function mokshya_primary_navigation()
     </nav>
 <?php
 }
-
 /**
  * Display mobile navigation toggle
  */
@@ -230,20 +228,3 @@ function mokshya_search_form()
 <?php
 }
 
-/**
- * Display header cart (WooCommerce)
- */
-function mokshya_header_cart()
-{
-    if (!class_exists('WooCommerce')) {
-        return;
-    }
-?>
-    <div class="header-cart">
-        <a href="<?php echo esc_url(wc_get_cart_url()); ?>" class="cart-icon">
-            <?php echo mokshya_get_icon('cart'); ?>
-            <span class="cart-count"><?php echo WC()->cart->get_cart_contents_count(); ?></span>
-        </a>
-    </div>
-<?php
-}

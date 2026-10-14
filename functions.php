@@ -248,11 +248,6 @@ require_once MOKSHYA_THEME_DIR . '/inc/customizer/settings.php';
 require_once MOKSHYA_THEME_DIR . '/inc/patterns.php';
 require_once MOKSHYA_THEME_DIR . '/widgets/widgets.php';
 
-// Include WooCommerce integration if WooCommerce is active
-if (class_exists('WooCommerce')) {
-    require_once MOKSHYA_THEME_DIR . '/integrations/woocommerce.php';
-}
-
 /**
  * Remove unwanted WordPress features for performance
  */
