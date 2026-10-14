@@ -29,7 +29,6 @@ generated stylesheet to `style.css` in the theme root.
 - `page-templates/`: Full-width and blank page templates.
 - `patterns/`: Block pattern definitions.
 - `template-parts/`: Reusable content, header, and footer templates.
-- `widgets/`: Widget registration and setup.
 - Root PHP files: Theme bootstrap and primary templates.
 
 ## Licensing

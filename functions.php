@@ -110,17 +110,6 @@ function mokshya_widgets_init()
         'before_title'  => '<h2 class="widget-title">',
         'after_title'   => '</h2>',
     ));
-
-    // Header Sidebar
-    register_sidebar(array(
-        'name'          => __('Header Sidebar', 'mokshya'),
-        'id'            => 'header-sidebar',
-        'description'   => __('Add widgets here to appear in your header.', 'mokshya'),
-        'before_widget' => '<div id="%1$s" class="header-widget %2$s">',
-        'after_widget'  => '</div>',
-        'before_title'  => '<h3 class="widget-title">',
-        'after_title'   => '</h3>',
-    ));
 }
 add_action('widgets_init', 'mokshya_widgets_init');
 
@@ -246,7 +235,6 @@ require_once MOKSHYA_THEME_DIR . '/inc/hooks.php';
 require_once MOKSHYA_THEME_DIR . '/inc/customizer/sanitization.php';
 require_once MOKSHYA_THEME_DIR . '/inc/customizer/settings.php';
 require_once MOKSHYA_THEME_DIR . '/inc/patterns.php';
-require_once MOKSHYA_THEME_DIR . '/widgets/widgets.php';
 
 /**
  * Remove unwanted WordPress features for performance
