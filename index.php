@@ -16,7 +16,9 @@
 				get_template_part('template-parts/content/content');
 			endwhile;
 		else:
-			echo '<p>No content found</p>';
+			echo '<p>';
+			esc_html_e('No content found', 'mokshya');
+			echo '</p>';
 		endif;
 		?>
 		<?php if ($mokshya_is_blog_list) : ?>

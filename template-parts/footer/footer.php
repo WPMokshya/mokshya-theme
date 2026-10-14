@@ -18,9 +18,10 @@ if (!defined('ABSPATH')) {
             <div class="footer-bottom-content">
                 <div class="copyright">
                     <?php
+                    /* translators: %d is the current year, and %s is the site name. */
                     printf(
                         esc_html__('© %d %s. All rights reserved.', 'mokshya'),
-                        esc_html(date('Y')),
+                        esc_html(wp_date('Y')),
                         esc_html(get_bloginfo('name'))
                     );
                     ?>
