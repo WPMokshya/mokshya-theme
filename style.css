@@ -434,6 +434,42 @@ body {
   background-color: #fff;
 }
 
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1100;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link:focus {
+  width: auto;
+  height: auto;
+  padding: 10px 16px;
+  overflow: visible;
+  clip: auto;
+  color: #fff;
+  background: #1a1a1a;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #4f6df5;
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
 .breadcrumbs {
   display: flex;
   flex-wrap: wrap;

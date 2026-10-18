@@ -1,7 +1,7 @@
 <?php get_header(); ?>
 
-<main>
-	<div class="mokshya-primary" id="mokshya-primary">
+<main id="primary" tabindex="-1">
+	<div class="mokshya-primary">
 		<?php
 		while (have_posts()) :
 			the_post();
