@@ -1,7 +1,7 @@
 <?php get_header(); ?>
 
-<main>
-	<div class="mokshya-primary" id="mokshya-primary">
+<main id="primary" tabindex="-1">
+	<div class="mokshya-primary">
 		<?php
 		$mokshya_is_blog_list = !is_singular();
 		$mokshya_blog_layout  = get_theme_mod('mokshya_blog_layout', 'grid');

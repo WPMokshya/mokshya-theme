@@ -15,15 +15,16 @@
 </head>
 <body <?php body_class('mokshya-blank-template'); ?>>
 <?php wp_body_open(); ?>
+<a class="skip-link" href="#primary"><?php esc_html_e('Skip to content', 'mokshya'); ?></a>
 
-<div class="site-content blank-content">
+<main class="site-content blank-content" id="primary" tabindex="-1">
     <?php
     while (have_posts()) :
         the_post();
         the_content();
     endwhile;
     ?>
-</div>
+</main>
 
 <?php wp_footer(); ?>
 </body>

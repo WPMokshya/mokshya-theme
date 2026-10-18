@@ -10,7 +10,7 @@ get_header(); ?>
 
 <div class="site-content full-width">
     <div class="mokshya-container">
-        <main class="main-content">
+        <main class="main-content" id="primary" tabindex="-1">
             <?php
             while (have_posts()) :
                 the_post();
