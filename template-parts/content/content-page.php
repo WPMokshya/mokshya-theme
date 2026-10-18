@@ -29,7 +29,7 @@ if (!defined('ABSPATH')) {
         the_content();
         
         wp_link_pages(array(
-            'before' => '<div class="page-links">' . __('Pages:', 'mokshya'),
+            'before' => '<div class="page-links">' . esc_html__('Pages:', 'mokshya'),
             'after'  => '</div>',
         ));
         ?>

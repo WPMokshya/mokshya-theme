@@ -32,7 +32,7 @@ function mokshya_site_branding()
             $description = get_bloginfo('description', 'display');
             if ($description || is_customize_preview()) {
             ?>
-                <p class="site-description"><?php echo $description; ?></p>
+                <p class="site-description"><?php echo esc_html($description); ?></p>
         <?php
             }
         }
@@ -79,6 +79,7 @@ function mokshya_posted_on()
 {
     $time_string = '<time class="entry-date published updated" datetime="%1$s">%2$s</time>';
 
+    /* translators: %1$s is the post date in ISO 8601 format, and %2$s is the localized post date. */
     $time_string = sprintf(
         $time_string,
         esc_attr(get_the_date(DATE_W3C)),
@@ -93,6 +94,7 @@ function mokshya_posted_on()
  */
 function mokshya_posted_by()
 {
+    /* translators: %1$s is the author's URL, and %2$s is the author's display name. */
     printf(
         '<span class="author vcard"><a href="%1$s">%2$s</a></span>',
         esc_url(get_author_posts_url(get_the_author_meta('ID'))),
@@ -115,6 +117,7 @@ function mokshya_posted_on_relative()
         $label = get_the_date();
     }
 
+    /* translators: %1$s is the post date in ISO 8601 format, and %2$s is the localized relative date. */
     printf(
         '<time class="entry-date published updated" datetime="%1$s">%2$s</time>',
         esc_attr(get_the_date(DATE_W3C)),
@@ -129,6 +132,7 @@ function mokshya_post_categories()
 {
     $categories_list = get_the_category_list(', ');
     if ($categories_list) {
+        /* translators: %s is the list of post categories. */
         printf('<span class="cat-links">%s</span>', $categories_list);
     }
 }
@@ -140,6 +144,7 @@ function mokshya_post_tags()
 {
     $tags_list = get_the_tag_list('', ', ');
     if ($tags_list) {
+        /* translators: %s is the list of post tags. */
         printf('<span class="tags-links">%s</span>', $tags_list);
     }
 }
@@ -152,6 +157,7 @@ function mokshya_reading_time()
     $word_count = str_word_count(wp_strip_all_tags(get_the_content()));
     $minutes    = max(1, (int) ceil($word_count / 200));
 
+    /* translators: %s is the estimated reading time in minutes. */
     printf(
         '<span class="reading-time">%s</span>',
         esc_html(sprintf(__('%d min read', 'mokshya'), $minutes))
