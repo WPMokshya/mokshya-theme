@@ -1,0 +1,22 @@
+# Development files and directories (patterns use gitignore syntax).
+.git/
+.idea/
+.claude/
+node_modules/
+build/
+scripts/
+
+# Build configuration, dependency manifests, and source Sass.
+gulpfile.js
+package*.json
+*.scss
+
+# Repository documentation and generated/local files.
+.gitignore
+.distignore
+README.md
+readme.txt
+screenshot.png
+*.zip
+*.log
+.DS_Store

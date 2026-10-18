@@ -1,7 +1,12 @@
 {
   "devDependencies": {
+    "archiver": "^7.0.1",
     "gulp": "^5.0.0",
     "gulp-sass": "^5.1.0",
+    "ignore": "^7.0.12",
     "sass": "^1.77.6"
+  },
+  "scripts": {
+    "zip": "gulp sass && node scripts/package-theme.js"
   }
 }
