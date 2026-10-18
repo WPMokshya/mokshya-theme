@@ -18,6 +18,16 @@ Use the watcher while developing:
 npx gulp watch
 ```
 
+Create an installable release archive after compiling the stylesheet:
+
+```sh
+npm run zip
+```
+
+This writes `mokshya.zip` in the theme directory. The archive contains the
+runtime theme files under a `mokshya/` directory; exclusions are managed in
+`.distignore`.
+
 The Sass entry point is `assets/scss/style.scss`. Compilation writes the
 generated stylesheet to `style.css` in the theme root.
 
