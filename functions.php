@@ -182,17 +182,16 @@ function mokshya_enqueue_scripts()
     wp_enqueue_style('mokshya-style', get_stylesheet_uri(), array(), filemtime(get_stylesheet_directory() . '/style.css'));
 
     // Main JavaScript
-    wp_enqueue_script('mokshya-main', MOKSHYA_THEME_URI . '/assets/js/main.js', array('jquery'), MOKSHYA_VERSION, true);
+    wp_enqueue_script('mokshya-main', MOKSHYA_THEME_URI . '/assets/js/main.js', array(), MOKSHYA_VERSION, true);
 
     // Comment Reply Script
     if (is_singular() && comments_open() && get_option('thread_comments')) {
         wp_enqueue_script('comment-reply');
     }
 
-    // Localize Script
+    // Localize accessible labels used by the front-end script.
     wp_localize_script('mokshya-main', 'mokshyaLocalize', array(
-        'ajaxUrl' => admin_url('admin-ajax.php'),
-        'nonce'   => wp_create_nonce('mokshya-nonce'),
+        'backToTopLabel' => __('Back to top', 'mokshya'),
     ));
 }
 add_action('wp_enqueue_scripts', 'mokshya_enqueue_scripts');
