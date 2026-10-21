@@ -46,7 +46,7 @@ function mokshya_site_branding()
 function mokshya_primary_navigation()
 {
 ?>
-    <nav class="primary-navigation">
+    <nav id="primary-navigation" class="primary-navigation" aria-label="<?php esc_attr_e('Primary Menu', 'mokshya'); ?>">
         <?php
         wp_nav_menu(array(
             'theme_location' => 'primary',
@@ -64,7 +64,7 @@ function mokshya_primary_navigation()
 function mokshya_mobile_navigation_toggle()
 {
 ?>
-    <button class="mobile-menu-toggle" aria-label="<?php esc_attr_e('Toggle Menu', 'mokshya'); ?>">
+    <button class="mobile-menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="<?php esc_attr_e('Toggle Menu', 'mokshya'); ?>">
         <span class="bar"></span>
         <span class="bar"></span>
         <span class="bar"></span>

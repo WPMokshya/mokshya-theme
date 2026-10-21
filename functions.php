@@ -87,7 +87,6 @@ function mokshya_theme_setup()
     register_nav_menus(array(
         'primary' => __('Primary Menu', 'mokshya'),
         'footer'  => __('Footer Menu', 'mokshya'),
-        'mobile'  => __('Mobile Menu', 'mokshya'),
     ));
 
     // Set content width

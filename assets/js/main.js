@@ -8,10 +8,30 @@
     'use strict';
 
     // Mobile Menu Toggle
-    $('.mobile-menu-toggle, .mobile-nav').on('click', function() {
-        $(this).toggleClass('active');
-        $('.primary-navigation, nav').toggleClass('active toggled');
-        $('body').toggleClass('menu-open');
+    $('.mobile-menu-toggle').on('click', function() {
+        var toggle = $(this);
+        var navigation = $('#' + toggle.attr('aria-controls'));
+        var isExpanded = toggle.attr('aria-expanded') === 'true';
+
+        toggle.toggleClass('active', !isExpanded);
+        toggle.attr('aria-expanded', String(!isExpanded));
+        navigation.toggleClass('active', !isExpanded);
+        $('body').toggleClass('menu-open', !isExpanded);
+    });
+
+    $(document).on('keydown', function(event) {
+        if (event.key !== 'Escape') {
+            return;
+        }
+
+        $('.mobile-menu-toggle[aria-expanded="true"]').each(function() {
+            var toggle = $(this);
+            var navigation = $('#' + toggle.attr('aria-controls'));
+
+            toggle.removeClass('active').attr('aria-expanded', 'false').trigger('focus');
+            navigation.removeClass('active');
+            $('body').removeClass('menu-open');
+        });
     });
 
     // Sticky Header
@@ -91,8 +111,8 @@
         resizeTimer = setTimeout(function() {
             // Add responsive adjustments here
             if ($(window).width() > 768) {
-                $('.primary-navigation, nav').removeClass('active toggled');
-                $('.mobile-menu-toggle').removeClass('active');
+                $('.primary-navigation').removeClass('active');
+                $('.mobile-menu-toggle').removeClass('active').attr('aria-expanded', 'false');
                 $('body').removeClass('menu-open');
             }
         }, 250);
