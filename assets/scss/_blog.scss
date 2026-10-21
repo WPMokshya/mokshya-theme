@@ -134,3 +134,139 @@
     }
   }
 }
+
+// Single post sections
+.single-post {
+  .entry-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .entry-meta-top .updated {
+    color: $mokshya-accent;
+  }
+}
+
+.single-post-author,
+.single-post-navigation,
+.single-post-related {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid $mokshya-border-light;
+}
+
+.author-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+
+  .avatar {
+    flex: 0 0 80px;
+    border-radius: 50%;
+  }
+
+  h2,
+  p {
+    margin-top: 0;
+  }
+
+  h2,
+  .author-name {
+    color: $mokshya-text;
+    font-weight: 600;
+  }
+
+  h2 {
+    margin-bottom: 6px;
+    font-size: 1.25rem;
+  }
+
+  .author-name {
+    margin-bottom: 6px;
+  }
+
+  .author-bio {
+    margin-bottom: 0;
+    color: $mokshya-text-body;
+  }
+}
+
+.single-post-navigation {
+  .nav-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .nav-next {
+    text-align: right;
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: $mokshya-text;
+    text-decoration: none;
+  }
+
+  .nav-subtitle {
+    color: $mokshya-text-muted;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .nav-title {
+    font-weight: 600;
+  }
+}
+
+.single-post-related {
+  h2 {
+    margin: 0 0 20px;
+    font-size: 1.25rem;
+  }
+}
+
+.related-posts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.related-post {
+  min-width: 0;
+
+  .related-post-thumbnail {
+    display: block;
+    margin-bottom: 12px;
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: $mokshya-radius-sm;
+    }
+  }
+
+  .related-post-title {
+    margin: 0;
+    font-size: 1rem;
+
+    a {
+      color: $mokshya-text;
+      text-decoration: none;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .single-post-navigation .nav-links,
+  .related-posts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .single-post-navigation .nav-next {
+    text-align: left;
+  }
+}
