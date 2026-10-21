@@ -473,6 +473,21 @@ main:focus {
   outline: none;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    animation: mokshya-fade-in 0.6s ease both;
+  }
+}
+@keyframes mokshya-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 .breadcrumbs {
   display: flex;
   flex-wrap: wrap;
