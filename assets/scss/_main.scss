@@ -84,6 +84,46 @@ main {
   width: 20%;
 }
 
+// Post archive pagination
+.navigation.pagination {
+  margin-top: 32px;
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .page-numbers {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid $mokshya-border;
+    border-radius: $mokshya-radius-sm;
+    color: $mokshya-text;
+    text-decoration: none;
+    font-size: 0.8125rem;
+
+    &:hover,
+    &.current {
+      border-color: $mokshya-text;
+      background: $mokshya-text;
+      color: #fff;
+    }
+
+    &.dots {
+      border-color: transparent;
+      background: transparent;
+      color: $mokshya-text-muted;
+    }
+  }
+}
+
 // Sidebar Widgets
 .secondary {
   display: flex;

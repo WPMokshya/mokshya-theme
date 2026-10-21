@@ -23,6 +23,12 @@
 		?>
 		<?php if ($mokshya_is_blog_list) : ?>
 			</div>
+			<?php the_posts_pagination(array(
+				'mid_size'  => 1,
+				'prev_text' => esc_html__('Previous', 'mokshya'),
+				'next_text' => esc_html__('Next', 'mokshya'),
+				'screen_reader_text' => esc_html__('Posts navigation', 'mokshya'),
+			)); ?>
 		<?php endif; ?>
 	</div>
 	<?php if (mokshya_display_sidebar()) : ?>
