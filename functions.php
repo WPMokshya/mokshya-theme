@@ -52,6 +52,10 @@ function mokshya_theme_setup()
     // Enable dynamic title tags support
     add_theme_support('title-tag');
 
+    // Enable feed links and block editor styles.
+    add_theme_support('automatic-feed-links');
+    add_theme_support('wp-block-styles');
+
     // Enable post thumbnails support
     add_theme_support('post-thumbnails');
 
@@ -99,7 +103,7 @@ function mokshya_theme_setup()
     ));
 
     // Set content width
-    $GLOBALS['content_width'] = apply_filters('mokshya_content_width', 1200);
+    $GLOBALS['content_width'] = apply_filters('mokshya_content_width', 760);
 }
 add_action('after_setup_theme', 'mokshya_theme_setup');
 
