@@ -1077,6 +1077,118 @@ main {
   border-bottom: none;
 }
 
+.single-post .entry-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+.single-post .entry-meta-top .updated {
+  color: #4f6df5;
+}
+
+.single-post-author,
+.single-post-navigation,
+.single-post-related {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid #eeeeee;
+}
+
+.author-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+.author-box .avatar {
+  flex: 0 0 80px;
+  border-radius: 50%;
+}
+.author-box h2,
+.author-box p {
+  margin-top: 0;
+}
+.author-box h2,
+.author-box .author-name {
+  color: #1a1a1a;
+  font-weight: 600;
+}
+.author-box h2 {
+  margin-bottom: 6px;
+  font-size: 1.25rem;
+}
+.author-box .author-name {
+  margin-bottom: 6px;
+}
+.author-box .author-bio {
+  margin-bottom: 0;
+  color: #555555;
+}
+
+.single-post-navigation .nav-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.single-post-navigation .nav-next {
+  text-align: right;
+}
+.single-post-navigation a {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #1a1a1a;
+  text-decoration: none;
+}
+.single-post-navigation .nav-subtitle {
+  color: #8a8a8a;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+.single-post-navigation .nav-title {
+  font-weight: 600;
+}
+
+.single-post-related h2 {
+  margin: 0 0 20px;
+  font-size: 1.25rem;
+}
+
+.related-posts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.related-post {
+  min-width: 0;
+}
+.related-post .related-post-thumbnail {
+  display: block;
+  margin-bottom: 12px;
+}
+.related-post .related-post-thumbnail img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.related-post .related-post-title {
+  margin: 0;
+  font-size: 1rem;
+}
+.related-post .related-post-title a {
+  color: #1a1a1a;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .single-post-navigation .nav-links,
+  .related-posts-grid {
+    grid-template-columns: 1fr;
+  }
+  .single-post-navigation .nav-next {
+    text-align: left;
+  }
+}
 .site-footer {
   background: #fafafa;
   color: #8a8a8a;
