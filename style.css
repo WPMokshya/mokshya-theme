@@ -158,6 +158,9 @@ header.sticky .site-branding .custom-logo {
 .primary-navigation .primary-menu .menu-item-has-children:hover > .sub-menu {
   display: block;
 }
+.primary-navigation .primary-menu .menu-item-has-children:focus-within > .sub-menu {
+  display: block;
+}
 
 .mokshya-icon {
   display: block;

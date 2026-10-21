@@ -188,6 +188,10 @@ header.sticky .site-branding .custom-logo {
       &:hover > .sub-menu {
         display: block;
       }
+
+      &:focus-within > .sub-menu {
+        display: block;
+      }
     }
   }
 }
