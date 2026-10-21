@@ -14,6 +14,9 @@
 		if (have_posts()):
 			while (have_posts()) : the_post();
 				get_template_part('template-parts/content/content');
+				if (is_singular('post') && (comments_open() || get_comments_number())) :
+					comments_template();
+				endif;
 			endwhile;
 		else:
 			echo '<p>';
