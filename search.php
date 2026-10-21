@@ -4,7 +4,14 @@
 	<div class="mokshya-primary">
 		<header class="page-header">
 			<h1 class="page-title">
-				<?php printf(esc_html__('Search results for: %s', 'mokshya'), '<span>' . esc_html(get_search_query()) . '</span>'); ?>
+				<?php
+				global $wp_query;
+				printf(
+					esc_html(_n('%1$s result found for: %2$s', '%1$s results found for: %2$s', (int) $wp_query->found_posts, 'mokshya')),
+					esc_html(number_format_i18n($wp_query->found_posts)),
+					esc_html(get_search_query())
+				);
+				?>
 			</h1>
 		</header>
 		<div class="mokshya-blog mokshya-blog-<?php echo esc_attr(get_theme_mod('mokshya_blog_layout', 'grid')); ?>">
@@ -13,7 +20,11 @@
 					<?php get_template_part('template-parts/content/content'); ?>
 				<?php endwhile; ?>
 			<?php else : ?>
-				<p><?php esc_html_e('No content found', 'mokshya'); ?></p>
+				<section class="no-results not-found">
+					<h2><?php esc_html_e('Nothing found', 'mokshya'); ?></h2>
+					<p><?php esc_html_e('Sorry, but nothing matched your search. Try a different search term.', 'mokshya'); ?></p>
+					<?php get_search_form(); ?>
+				</section>
 			<?php endif; ?>
 		</div>
 		<?php the_posts_pagination(array(
