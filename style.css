@@ -955,6 +955,29 @@ main {
     font-size: 1.125rem;
   }
 }
+.testimonial-section,
+.testimonial-section .wp-block-columns,
+.testimonial-section .wp-block-column {
+  min-width: 0;
+}
+
+.testimonial-section img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media screen and (max-width: 768px) {
+  .testimonial-section .wp-block-columns {
+    display: block;
+  }
+  .testimonial-section .wp-block-column {
+    width: 100% !important;
+    margin-bottom: 24px;
+  }
+  .testimonial-section .wp-block-column:last-child {
+    margin-bottom: 0;
+  }
+}
 .back-to-top {
   position: fixed;
   right: 30px;
