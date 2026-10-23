@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
  * Sanitize checkbox
  */
 function mokshya_sanitize_checkbox($checked) {
-    return ((isset($checked) && true == $checked) ? true : false);
+    return in_array($checked, array(true, 1, '1', 'on'), true);
 }
 
 /**
@@ -48,7 +48,7 @@ function mokshya_sanitize_google_font($input) {
         'Merriweather',
     );
     
-    if (in_array($input, $valid_fonts)) {
+    if (in_array($input, $valid_fonts, true)) {
         return $input;
     }
     

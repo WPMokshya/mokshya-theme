@@ -66,8 +66,7 @@ function mokshya_register_typography_settings($wp_customize) {
 }
 
 /**
- * Get bundled fonts
- * Fixme: Add more fonts if needed
+ * Get bundled fonts.
  */
 function mokshya_get_google_fonts() {
     return array(

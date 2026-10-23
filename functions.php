@@ -275,24 +275,24 @@ function mokshya_dynamic_css()
     $css = '';
 
     // Primary Color
-    $primary_color = get_theme_mod('mokshya_primary_color', '#0073aa');
+    $primary_color = sanitize_hex_color(get_theme_mod('mokshya_primary_color', '#0073aa')) ?: '#0073aa';
     $css .= 'a, .primary-color { color: ' . esc_attr($primary_color) . '; }';
     $css .= 'button, .button, .btn { background-color: ' . esc_attr($primary_color) . '; }';
 
     // Secondary Color
-    $secondary_color = get_theme_mod('mokshya_secondary_color', '');
+    $secondary_color = sanitize_hex_color(get_theme_mod('mokshya_secondary_color', ''));
     if (!empty($secondary_color)) {
         $css .= '.secondary-color { color: ' . esc_attr($secondary_color) . '; }';
     }
 
     // Header Background
-    $header_bg = get_theme_mod('mokshya_header_bg_color', '#ffffff');
+    $header_bg = sanitize_hex_color(get_theme_mod('mokshya_header_bg_color', '#ffffff')) ?: '#ffffff';
     if (!empty($header_bg)) {
         $css .= 'header.mokshya-header { background: ' . esc_attr($header_bg) . '; background-color: ' . esc_attr($header_bg) . '; }';
     }
 
     // Footer Background
-    $footer_bg = get_theme_mod('mokshya_footer_bg_color', '');
+    $footer_bg = sanitize_hex_color(get_theme_mod('mokshya_footer_bg_color', ''));
     if (!empty($footer_bg)) {
         $css .= 'footer.site-footer { background-color: ' . esc_attr($footer_bg) . '; }';
     }
@@ -307,9 +307,9 @@ function mokshya_dynamic_css()
     }
 
     // Typography
-    $body_font = get_theme_mod('mokshya_body_font_family', 'Roboto');
-    $body_font_size = get_theme_mod('mokshya_body_font_size', 16);
-    $heading_font = get_theme_mod('mokshya_heading_font_family', 'Montserrat');
+    $body_font = sanitize_text_field(get_theme_mod('mokshya_body_font_family', 'Roboto')) ?: 'Roboto';
+    $body_font_size = absint(get_theme_mod('mokshya_body_font_size', 16));
+    $heading_font = sanitize_text_field(get_theme_mod('mokshya_heading_font_family', 'Montserrat')) ?: 'Montserrat';
 
     $css .= 'body { font-family: "' . esc_attr($body_font) . '", sans-serif; font-size: ' . absint($body_font_size) . 'px; }';
     $css .= 'h1, h2, h3, h4, h5, h6 { font-family: "' . esc_attr($heading_font) . '", sans-serif; }';
