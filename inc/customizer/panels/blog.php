@@ -36,4 +36,37 @@ function mokshya_register_blog_settings($wp_customize) {
             'classic' => __('Classic - Stacked Single Column', 'mokshya'),
         ),
     ));
+
+    $wp_customize->add_setting('mokshya_layout', array(
+        'default'           => 'right-sidebar',
+        'sanitize_callback' => 'mokshya_sanitize_select',
+    ));
+
+    $wp_customize->add_control('mokshya_layout', array(
+        'label'   => __('Sidebar Layout', 'mokshya'),
+        'section' => 'mokshya_blog_settings',
+        'type'    => 'select',
+        'choices' => array(
+            'right-sidebar' => __('Right Sidebar', 'mokshya'),
+            'left-sidebar'  => __('Left Sidebar', 'mokshya'),
+            'no-sidebar'    => __('No Sidebar', 'mokshya'),
+            'full-width'    => __('Full Width', 'mokshya'),
+        ),
+    ));
+
+    $wp_customize->add_setting('mokshya_excerpt_length', array(
+        'default'           => 30,
+        'sanitize_callback' => 'mokshya_sanitize_integer',
+    ));
+
+    $wp_customize->add_control('mokshya_excerpt_length', array(
+        'label'       => __('Excerpt Length (words)', 'mokshya'),
+        'section'     => 'mokshya_blog_settings',
+        'type'        => 'number',
+        'input_attrs' => array(
+            'min'  => 5,
+            'max'  => 100,
+            'step' => 1,
+        ),
+    ));
 }

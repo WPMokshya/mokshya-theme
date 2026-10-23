@@ -532,6 +532,18 @@ main {
   width: 20%;
 }
 
+.mokshya-layout-left-sidebar .mokshya-primary {
+  order: 2;
+}
+.mokshya-layout-left-sidebar .secondary {
+  order: 1;
+}
+
+.mokshya-layout-no-sidebar .mokshya-primary,
+.mokshya-layout-full-width .mokshya-primary {
+  width: 100%;
+}
+
 .comments-area {
   margin-top: 40px;
   padding-top: 32px;

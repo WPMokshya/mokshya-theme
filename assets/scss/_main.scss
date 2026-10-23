@@ -102,6 +102,23 @@ main {
   width: 20%;
 }
 
+.mokshya-layout-left-sidebar {
+  .mokshya-primary {
+    order: 2;
+  }
+
+  .secondary {
+    order: 1;
+  }
+}
+
+.mokshya-layout-no-sidebar,
+.mokshya-layout-full-width {
+  .mokshya-primary {
+    width: 100%;
+  }
+}
+
 // Comments
 .comments-area {
   margin-top: 40px;

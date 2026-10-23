@@ -31,7 +31,7 @@ function mokshya_display_sidebar() {
  */
 function mokshya_body_classes($classes) {
     $layout = get_theme_mod('mokshya_layout', 'right-sidebar');
-    $classes[] = 'mokshya-layout-' . $layout;
+    $classes[] = 'mokshya-layout-' . sanitize_html_class($layout, 'right-sidebar');
     
     if (!mokshya_display_sidebar()) {
         $classes[] = 'mokshya-no-sidebar';
@@ -39,7 +39,7 @@ function mokshya_body_classes($classes) {
     
     // Add header layout class
     $header_layout = get_theme_mod('mokshya_header_layout', 'layout-1');
-    $classes[] = 'mokshya-header-' . $header_layout;
+    $classes[] = 'mokshya-header-' . sanitize_html_class($header_layout, 'layout-1');
 
     return $classes;
 }
