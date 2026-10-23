@@ -43,4 +43,20 @@ function mokshya_register_page_header_settings($wp_customize) {
         'section' => 'mokshya_page_header_settings',
         'type'    => 'checkbox',
     ));
+
+    $wp_customize->add_setting('mokshya_page_sidebar_layout', array(
+        'default'           => 'right-sidebar',
+        'sanitize_callback' => 'mokshya_sanitize_select',
+    ));
+
+    $wp_customize->add_control('mokshya_page_sidebar_layout', array(
+        'label'   => __('Sidebar Layout', 'mokshya'),
+        'section' => 'mokshya_page_header_settings',
+        'type'    => 'select',
+        'choices' => array(
+            'right-sidebar' => __('Right Sidebar', 'mokshya'),
+            'left-sidebar'  => __('Left Sidebar', 'mokshya'),
+            'no-sidebar'    => __('No Sidebar', 'mokshya'),
+        ),
+    ));
 }
