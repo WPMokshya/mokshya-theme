@@ -20,6 +20,11 @@ function mokshya_register_blog_settings($wp_customize) {
         'priority' => 30,
     ));
 
+    $wp_customize->add_setting('mokshya_layout', array(
+        'default'           => 'right-sidebar',
+        'sanitize_callback' => 'mokshya_sanitize_select',
+    ));
+
     // Blog Layout
     $wp_customize->add_setting('mokshya_blog_layout', array(
         'default'           => 'grid',
@@ -37,12 +42,12 @@ function mokshya_register_blog_settings($wp_customize) {
         ),
     ));
 
-    $wp_customize->add_setting('mokshya_layout', array(
+    $wp_customize->add_setting('mokshya_blog_sidebar_layout', array(
         'default'           => 'right-sidebar',
         'sanitize_callback' => 'mokshya_sanitize_select',
     ));
 
-    $wp_customize->add_control('mokshya_layout', array(
+    $wp_customize->add_control('mokshya_blog_sidebar_layout', array(
         'label'   => __('Sidebar Layout', 'mokshya'),
         'section' => 'mokshya_blog_settings',
         'type'    => 'select',

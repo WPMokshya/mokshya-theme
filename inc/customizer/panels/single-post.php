@@ -23,6 +23,22 @@ function mokshya_register_single_post_settings($wp_customize)
         'mokshya_single_show_related' => __('Show related posts', 'mokshya'),
     );
 
+    $wp_customize->add_setting('mokshya_single_sidebar_layout', array(
+        'default'           => 'right-sidebar',
+        'sanitize_callback' => 'mokshya_sanitize_select',
+    ));
+
+    $wp_customize->add_control('mokshya_single_sidebar_layout', array(
+        'label'   => __('Sidebar Layout', 'mokshya'),
+        'section' => 'mokshya_single_post_settings',
+        'type'    => 'select',
+        'choices' => array(
+            'right-sidebar' => __('Right Sidebar', 'mokshya'),
+            'left-sidebar'  => __('Left Sidebar', 'mokshya'),
+            'no-sidebar'    => __('No Sidebar', 'mokshya'),
+        ),
+    ));
+
     foreach ($settings as $setting_id => $label) {
         $wp_customize->add_setting($setting_id, array(
             'default'           => true,
