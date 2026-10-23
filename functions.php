@@ -108,6 +108,43 @@ function mokshya_theme_setup()
 add_action('after_setup_theme', 'mokshya_theme_setup');
 
 /**
+ * Keep theme.json design tokens aligned with Customizer values.
+ */
+function mokshya_theme_json_data($theme_json)
+{
+    $primary_color = sanitize_hex_color(get_theme_mod('mokshya_primary_color', '#0073aa')) ?: '#0073aa';
+    $secondary_color = sanitize_hex_color(get_theme_mod('mokshya_secondary_color', '#23282d')) ?: '#23282d';
+    $body_font = sanitize_text_field(get_theme_mod('mokshya_body_font_family', 'Roboto')) ?: 'Roboto';
+    $heading_font = sanitize_text_field(get_theme_mod('mokshya_heading_font_family', 'Montserrat')) ?: 'Montserrat';
+
+    $theme_json->update_with(array(
+        'settings' => array(
+            'color' => array(
+                'palette' => array(
+                    array('slug' => 'primary', 'color' => $primary_color, 'name' => __('Primary', 'mokshya')),
+                    array('slug' => 'secondary', 'color' => $secondary_color, 'name' => __('Secondary', 'mokshya')),
+                ),
+            ),
+        ),
+        'styles' => array(
+            'typography' => array(
+                'fontFamily' => $body_font . ', sans-serif',
+            ),
+            'elements' => array(
+                'heading' => array(
+                    'typography' => array(
+                        'fontFamily' => $heading_font . ', sans-serif',
+                    ),
+                ),
+            ),
+        ),
+    ));
+
+    return $theme_json;
+}
+add_filter('wp_theme_json_data_theme', 'mokshya_theme_json_data');
+
+/**
  * Register Widget Areas
  */
 function mokshya_widgets_init()
