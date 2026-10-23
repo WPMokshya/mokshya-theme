@@ -15,7 +15,8 @@ if (!defined('ABSPATH')) {
 function mokshya_register_blog_settings($wp_customize) {
 
     $wp_customize->add_section('mokshya_blog_settings', array(
-        'title'    => __('Blog Settings', 'mokshya'),
+        'title'    => __('Blog', 'mokshya'),
+        'panel'    => 'mokshya_global_settings',
         'priority' => 30,
     ));
 

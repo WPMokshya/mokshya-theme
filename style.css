@@ -29,6 +29,10 @@ header.mokshya-header.sticky .mokshya-container {
   padding-bottom: 12px;
 }
 
+header.mokshya-header:not(.mokshya-header-sticky) {
+  position: static;
+}
+
 .site-branding {
   display: flex;
   align-items: center;

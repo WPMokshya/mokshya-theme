@@ -13,6 +13,7 @@ function mokshya_register_single_post_settings($wp_customize)
 {
     $wp_customize->add_section('mokshya_single_post_settings', array(
         'title'    => __('Single Post', 'mokshya'),
+        'panel'    => 'mokshya_global_settings',
         'priority' => 35,
     ));
 

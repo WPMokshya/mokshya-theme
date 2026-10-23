@@ -31,6 +31,10 @@ header.mokshya-header {
   }
 }
 
+header.mokshya-header:not(.mokshya-header-sticky) {
+  position: static;
+}
+
 // Shared: Site Branding
 .site-branding {
   display: flex;

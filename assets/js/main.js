@@ -32,7 +32,7 @@
         var isScrolled = window.scrollY >= 100;
         var header = document.querySelector('header');
 
-        if (header) {
+        if (header && header.classList.contains('mokshya-header-sticky')) {
             header.classList.toggle('sticky', isScrolled);
         }
         backToTop.classList.toggle('show', window.scrollY > 300);

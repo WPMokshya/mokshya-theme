@@ -16,6 +16,7 @@ function mokshya_register_page_header_settings($wp_customize) {
 
     $wp_customize->add_section('mokshya_page_header_settings', array(
         'title'    => __('Page Header & Breadcrumbs', 'mokshya'),
+        'panel'    => 'mokshya_global_settings',
         'priority' => 21,
     ));
 
