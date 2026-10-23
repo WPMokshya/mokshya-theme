@@ -281,7 +281,9 @@ function mokshya_dynamic_css()
 
     // Secondary Color
     $secondary_color = get_theme_mod('mokshya_secondary_color', '');
-    $css .= '.secondary-color { color: ' . esc_attr($secondary_color) . '; }';
+    if (!empty($secondary_color)) {
+        $css .= '.secondary-color { color: ' . esc_attr($secondary_color) . '; }';
+    }
 
     // Header Background
     $header_bg = get_theme_mod('mokshya_header_bg_color', '#ffffff');
