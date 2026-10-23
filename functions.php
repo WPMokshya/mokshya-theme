@@ -116,6 +116,26 @@ function mokshya_theme_json_data($theme_json)
     $secondary_color = sanitize_hex_color(get_theme_mod('mokshya_secondary_color', '#23282d')) ?: '#23282d';
     $body_font = sanitize_text_field(get_theme_mod('mokshya_body_font_family', 'Roboto')) ?: 'Roboto';
     $heading_font = sanitize_text_field(get_theme_mod('mokshya_heading_font_family', 'Montserrat')) ?: 'Montserrat';
+    $button_radius = absint(get_theme_mod('mokshya_button_radius', 0));
+    $button_style = get_theme_mod('mokshya_button_style', 'filled');
+    $button_style = in_array($button_style, array('filled', 'outline'), true) ? $button_style : 'filled';
+
+    $button_styles = array(
+        'border' => array('radius' => $button_radius . 'px'),
+    );
+
+    if ($button_style === 'outline') {
+        $button_styles['color'] = array(
+            'background' => 'transparent',
+            'text'       => 'var:preset|color|primary',
+        );
+        $button_styles['border'] = array(
+            'color'  => 'var:preset|color|primary',
+            'style'  => 'solid',
+            'width'  => '1px',
+            'radius' => $button_radius . 'px',
+        );
+    }
 
     $theme_json->update_with(array(
         'settings' => array(
@@ -131,6 +151,7 @@ function mokshya_theme_json_data($theme_json)
                 'fontFamily' => $body_font . ', sans-serif',
             ),
             'elements' => array(
+                'button' => $button_styles,
                 'heading' => array(
                     'typography' => array(
                         'fontFamily' => $heading_font . ', sans-serif',
@@ -247,15 +268,6 @@ function mokshya_customizer_scripts()
 add_action('customize_preview_init', 'mokshya_customizer_scripts');
 
 /**
- * Enqueue Customizer Control Scripts
- */
-function mokshya_customizer_control_scripts()
-{
-    wp_enqueue_script('mokshya-customizer-controls', MOKSHYA_THEME_URI . '/assets/js/customizer-controls.js', array('jquery', 'customize-controls'), MOKSHYA_VERSION, true);
-}
-add_action('customize_controls_enqueue_scripts', 'mokshya_customizer_control_scripts');
-
-/**
  * Generate Dynamic CSS
  */
 function mokshya_dynamic_css()
@@ -272,22 +284,9 @@ function mokshya_dynamic_css()
     $css .= '.secondary-color { color: ' . esc_attr($secondary_color) . '; }';
 
     // Header Background
-    $header_bg_type = get_theme_mod('mokshya_header_bg_type', 'color');
-    if ($header_bg_type === 'gradient') {
-        $gradient_start = get_theme_mod('mokshya_header_bg_gradient_start', '#667eea');
-        $gradient_end   = get_theme_mod('mokshya_header_bg_gradient_end', '#764ba2');
-        $gradient_dir   = get_theme_mod('mokshya_header_bg_gradient_direction', 'to right');
-
-        if ($gradient_dir === 'radial') {
-            $css .= 'header.mokshya-header { background: radial-gradient(circle, ' . esc_attr($gradient_start) . ', ' . esc_attr($gradient_end) . '); }';
-        } else {
-            $css .= 'header.mokshya-header { background: linear-gradient(' . esc_attr($gradient_dir) . ', ' . esc_attr($gradient_start) . ', ' . esc_attr($gradient_end) . '); }';
-        }
-    } else {
-        $header_bg = get_theme_mod('mokshya_header_bg_color', '#ffffff');
-        if (!empty($header_bg)) {
-            $css .= 'header.mokshya-header { background: ' . esc_attr($header_bg) . '; background-color: ' . esc_attr($header_bg) . '; }';
-        }
+    $header_bg = get_theme_mod('mokshya_header_bg_color', '#ffffff');
+    if (!empty($header_bg)) {
+        $css .= 'header.mokshya-header { background: ' . esc_attr($header_bg) . '; background-color: ' . esc_attr($header_bg) . '; }';
     }
 
     // Footer Background
@@ -296,24 +295,14 @@ function mokshya_dynamic_css()
         $css .= 'footer.site-footer { background-color: ' . esc_attr($footer_bg) . '; }';
     }
 
-    // Buttons
-    $button_bg_color = get_theme_mod('mokshya_button_bg_color', '#0073aa');
-    $button_text_color = get_theme_mod('mokshya_button_text_color', '#ffffff');
-    $button_hover_bg_color = get_theme_mod('mokshya_button_hover_bg_color', '#005177');
-    $button_hover_text_color = get_theme_mod('mokshya_button_hover_text_color', '#ffffff');
-    $button_border_color = get_theme_mod('mokshya_button_border_color', '#0073aa');
-    $button_border_width = get_theme_mod('mokshya_button_border_width', 0);
-    $button_border_style = get_theme_mod('mokshya_button_border_style', 'solid');
-    $button_border_radius = get_theme_mod('mokshya_button_border_radius', 0);
-    $button_padding_vertical = get_theme_mod('mokshya_button_padding_vertical', 12);
-    $button_padding_horizontal = get_theme_mod('mokshya_button_padding_horizontal', 24);
-    $button_font_size = get_theme_mod('mokshya_button_font_size', 16);
-    $button_font_weight = get_theme_mod('mokshya_button_font_weight', '600');
-    $button_transition_duration = get_theme_mod('mokshya_button_transition_duration', 200);
     $button_selectors = 'button, .button, .btn, .wp-block-button__link, .wp-element-button';
-    $button_hover_selectors = 'button:hover, .button:hover, .btn:hover, .wp-block-button__link:hover, .wp-element-button:hover';
-    $css .= $button_selectors . ' { background-color: ' . esc_attr($button_bg_color) . '; border: ' . absint($button_border_width) . 'px ' . esc_attr($button_border_style) . ' ' . esc_attr($button_border_color) . '; border-radius: ' . absint($button_border_radius) . 'px; color: ' . esc_attr($button_text_color) . '; font-size: ' . absint($button_font_size) . 'px; font-weight: ' . esc_attr($button_font_weight) . '; padding: ' . absint($button_padding_vertical) . 'px ' . absint($button_padding_horizontal) . 'px; transition: background-color ' . absint($button_transition_duration) . 'ms ease, border-color ' . absint($button_transition_duration) . 'ms ease, color ' . absint($button_transition_duration) . 'ms ease; }';
-    $css .= $button_hover_selectors . ' { background-color: ' . esc_attr($button_hover_bg_color) . '; color: ' . esc_attr($button_hover_text_color) . '; }';
+    $button_radius = absint(get_theme_mod('mokshya_button_radius', 0));
+    $button_style = get_theme_mod('mokshya_button_style', 'filled');
+    if ($button_style === 'outline') {
+        $css .= $button_selectors . ' { background-color: transparent; border: 1px solid ' . esc_attr($primary_color) . '; border-radius: ' . $button_radius . 'px; color: ' . esc_attr($primary_color) . '; }';
+    } else {
+        $css .= $button_selectors . ' { border-radius: ' . $button_radius . 'px; }';
+    }
 
     // Typography
     $body_font = get_theme_mod('mokshya_body_font_family', 'Roboto');
