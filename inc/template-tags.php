@@ -132,8 +132,7 @@ function mokshya_post_categories()
 {
     $categories_list = get_the_category_list(', ');
     if ($categories_list) {
-        /* translators: %s is the list of post categories. */
-        printf('<span class="cat-links">%s</span>', $categories_list);
+        printf('<span class="cat-links">%s</span>', wp_kses_post($categories_list));
     }
 }
 
@@ -144,8 +143,7 @@ function mokshya_post_tags()
 {
     $tags_list = get_the_tag_list('', ', ');
     if ($tags_list) {
-        /* translators: %s is the list of post tags. */
-        printf('<span class="tags-links">%s</span>', $tags_list);
+        printf('<span class="tags-links">%s</span>', wp_kses_post($tags_list));
     }
 }
 
@@ -157,9 +155,9 @@ function mokshya_reading_time()
     $word_count = str_word_count(wp_strip_all_tags(get_the_content()));
     $minutes    = max(1, (int) ceil($word_count / 200));
 
-    /* translators: %s is the estimated reading time in minutes. */
     printf(
         '<span class="reading-time">%s</span>',
+        /* translators: %d: estimated reading time in minutes. */
         esc_html(sprintf(__('%d min read', 'mokshya'), $minutes))
     );
 }
@@ -218,7 +216,7 @@ function mokshya_breadcrumbs()
     echo '<nav class="breadcrumbs" aria-label="' . esc_attr__('Breadcrumb', 'mokshya') . '">';
     echo '<a href="' . esc_url(home_url('/')) . '">' . esc_html__('Home', 'mokshya') . '</a>';
     echo '<span class="breadcrumbs-sep">/</span>';
-    echo implode('<span class="breadcrumbs-sep">/</span>', $trail);
+    echo wp_kses_post(implode('<span class="breadcrumbs-sep">/</span>', $trail));
     echo '</nav>';
 }
 

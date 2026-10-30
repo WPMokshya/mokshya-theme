@@ -35,6 +35,7 @@ $category_ids  = wp_get_post_categories(get_the_ID());
                 <time class="entry-date updated" datetime="<?php echo esc_attr(get_the_modified_date(DATE_W3C)); ?>">
                     <?php
                     printf(
+                        /* translators: %s: post last modified date. */
                         esc_html__('Updated %s', 'mokshya'),
                         esc_html(get_the_modified_date())
                     );

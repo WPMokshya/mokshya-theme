@@ -1,8 +1,8 @@
 === Mokshya ===
 Contributors: sakarshrestha
 Tags: blog, one-column, two-columns, left-sidebar, right-sidebar, custom-logo, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, theme-options, threaded-comments, translation-ready, block-patterns, wide-blocks
-Requires at least: 6.0
-Tested up to: 6.6
+Requires at least: 6.6
+Tested up to: 6.8
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
@@ -28,6 +28,17 @@ typography.
 Report bugs and request improvements at
 https://github.com/Sakarrr/mokshya-theme/issues.
 
+== Screenshots ==
+
+1. Mokshya blog layout with the default header, content area, and sidebar.
+
+== Privacy ==
+
+Mokshya does not collect, store, or transmit any user data. It does not use
+cookies or trackers of its own, and it does not load any resources (fonts,
+scripts, styles, or images) from remote servers. All assets are bundled with
+the theme.
+
 == Changelog ==
 
 = 1.0.0 =
@@ -40,7 +51,7 @@ Initial release of Mokshya.
 
 == Copyright ==
 
-Mokshya Copyright 2024 Sakar.
+Mokshya Copyright 2026 Sakar.
 
 Mokshya is licensed under the GNU General Public License v2 or later. You may
 redistribute and/or modify it under the terms of that license. See

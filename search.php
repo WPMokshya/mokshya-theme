@@ -7,6 +7,7 @@
 				<?php
 				global $wp_query;
 				printf(
+					/* translators: 1: number of results, 2: search query. */
 					esc_html(_n('%1$s result found for: %2$s', '%1$s results found for: %2$s', (int) $wp_query->found_posts, 'mokshya')),
 					esc_html(number_format_i18n($wp_query->found_posts)),
 					esc_html(get_search_query())
