@@ -15,8 +15,6 @@ package*.json
 .gitignore
 .distignore
 README.md
-readme.txt
-screenshot.png
 *.zip
 *.log
 .DS_Store

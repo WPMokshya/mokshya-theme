@@ -1,6 +1,6 @@
 === Mokshya ===
-Contributors: Sakar
-Tags: blog, custom-background, custom-logo, custom-menu, featured-images, flexible-header, footer-widgets, full-width-template, one-column, right-sidebar, threaded-comments, translation-ready
+Contributors: sakarshrestha
+Tags: blog, one-column, two-columns, left-sidebar, right-sidebar, custom-logo, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, theme-options, threaded-comments, translation-ready, block-patterns, wide-blocks
 Requires at least: 6.0
 Tested up to: 6.6
 Requires PHP: 7.4
@@ -48,8 +48,8 @@ https://www.gnu.org/licenses/gpl-2.0.html.
 
 == Resources ==
 
-The following resources are used by Mokshya. Resources are loaded from their
-original sources unless stated otherwise.
+All assets bundled with Mokshya are listed below. Nothing is loaded from a
+remote service; the theme's icons are inline SVGs created for Mokshya.
 
 * `assets/images/image.png` is an original abstract placeholder illustration
   created for Mokshya and released under CC0 1.0 Universal:
@@ -57,15 +57,18 @@ original sources unless stated otherwise.
 * `screenshot.png` is an original Mokshya interface preview created for this
   theme and released under CC0 1.0 Universal:
   https://creativecommons.org/publicdomain/zero/1.0/.
-* Roboto is supplied by Google Fonts and is licensed under the Apache License,
-  Version 2.0: https://fonts.google.com/specimen/Roboto and
-  https://www.apache.org/licenses/LICENSE-2.0.
-* Montserrat is supplied by Google Fonts and is licensed under the SIL Open
-  Font License, Version 1.1: https://fonts.google.com/specimen/Montserrat and
-  https://scripts.sil.org/OFL.
-* Font Awesome Free is loaded from cdnjs.cloudflare.com. Its icon artwork is
-  licensed under CC BY 4.0, its fonts under the SIL Open Font License 1.1, and
-  its code under the MIT License:
-  https://fontawesome.com/license/free.
+* Roboto font (`assets/fonts/roboto-latin.woff2`) is bundled locally. Copyright
+  Google LLC, licensed under the Apache License, Version 2.0. See
+  `assets/fonts/Roboto-LICENSE.txt` and
+  https://fonts.google.com/specimen/Roboto.
+* Montserrat font (`assets/fonts/montserrat-latin.woff2`) is bundled locally.
+  Copyright The Montserrat Project Authors, licensed under the SIL Open Font
+  License, Version 1.1. See `assets/fonts/Montserrat-OFL.txt` and
+  https://fonts.google.com/specimen/Montserrat.
+* Merriweather font (`assets/fonts/merriweather-latin.woff2`) is bundled
+  locally. Copyright The Merriweather Project Authors, licensed under the SIL
+  Open Font License, Version 1.1. See `assets/fonts/Merriweather-OFL.txt` and
+  https://fonts.google.com/specimen/Merriweather.
 
-No other images, fonts, or icon libraries are bundled with the theme.
+The inline icons rendered by `mokshya_get_icon()` are original SVG paths
+created for Mokshya and licensed under GPLv2 or later.
