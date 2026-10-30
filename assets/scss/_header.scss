@@ -1,12 +1,12 @@
 $mokshya-text: #1a1a1a;
-$mokshya-text-light: #8a8a8a;
-$mokshya-text-muted: #8a8a8a;
+$mokshya-text-light: #6b6b6b;
+$mokshya-text-muted: #6b6b6b;
 $mokshya-text-faint: #b0b0b0;
 $mokshya-text-body: #555555;
 $mokshya-border: #e5e5e5;
 $mokshya-border-light: #eeeeee;
 $mokshya-bg-alt: #fafafa;
-$mokshya-accent: #4f6df5;
+$mokshya-accent: #3f5de0;
 $mokshya-radius: 12px;
 $mokshya-radius-lg: 14px;
 $mokshya-radius-sm: 6px;
@@ -223,10 +223,14 @@ header.sticky .site-branding .custom-logo {
 
   .search-field {
     border: none;
-    outline: none;
     background: transparent;
     font-size: 0.875rem;
     width: 140px;
+
+    &:focus-visible {
+      outline: 2px solid $mokshya-accent;
+      outline-offset: -2px;
+    }
   }
 
   .search-submit {
