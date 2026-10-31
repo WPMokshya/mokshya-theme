@@ -16,6 +16,7 @@ if (post_password_required()) {
             <?php
             $comments_number = get_comments_number();
             printf(
+                /* translators: %1$s: number of comments. */
                 esc_html(_n('%1$s comment', '%1$s comments', $comments_number, 'mokshya')),
                 number_format_i18n($comments_number)
             );

@@ -183,6 +183,7 @@ function mokshya_widgets_init()
 
     for ($index = 1; $index <= 3; $index++) {
         register_sidebar(array(
+            /* translators: %d: footer column number. */
             'name'          => sprintf(__('Footer Column %d', 'mokshya'), $index),
             'id'            => 'footer-' . $index,
             'description'   => __('Add widgets here to appear in the footer.', 'mokshya'),
@@ -327,23 +328,3 @@ require_once MOKSHYA_THEME_DIR . '/inc/template-tags.php';
 require_once MOKSHYA_THEME_DIR . '/inc/customizer/sanitization.php';
 require_once MOKSHYA_THEME_DIR . '/inc/customizer/settings.php';
 require_once MOKSHYA_THEME_DIR . '/inc/patterns.php';
-
-/**
- * Remove unwanted WordPress features for performance
- */
-function mokshya_optimize_wordpress()
-{
-    // Remove WordPress version from head
-    remove_action('wp_head', 'wp_generator');
-
-    // Remove Windows Live Writer manifest
-    remove_action('wp_head', 'wlwmanifest_link');
-
-    // Remove RSD link
-    remove_action('wp_head', 'rsd_link');
-
-    // Remove emoji scripts
-    remove_action('wp_head', 'print_emoji_detection_script', 7);
-    remove_action('wp_print_styles', 'print_emoji_styles');
-}
-add_action('init', 'mokshya_optimize_wordpress');
