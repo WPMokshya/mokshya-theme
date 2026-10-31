@@ -582,6 +582,7 @@ main {
 
 .mokshya-primary {
   width: 78%;
+  min-width: 0;
 }
 
 .secondary {
