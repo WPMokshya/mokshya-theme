@@ -269,6 +269,21 @@ function mokshya_customizer_scripts()
 add_action('customize_preview_init', 'mokshya_customizer_scripts');
 
 /**
+ * Enqueue scripts for Customizer controls.
+ */
+function mokshya_customizer_control_scripts()
+{
+    wp_enqueue_script(
+        'mokshya-customizer-controls',
+        MOKSHYA_THEME_URI . '/assets/js/customizer-controls.js',
+        array('jquery', 'customize-controls'),
+        MOKSHYA_VERSION,
+        true
+    );
+}
+add_action('customize_controls_enqueue_scripts', 'mokshya_customizer_control_scripts');
+
+/**
  * Generate Dynamic CSS
  */
 function mokshya_dynamic_css()
