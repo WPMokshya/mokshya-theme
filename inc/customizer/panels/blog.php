@@ -20,11 +20,6 @@ function mokshya_register_blog_settings($wp_customize) {
         'priority' => 30,
     ));
 
-    $wp_customize->add_setting('mokshya_layout', array(
-        'default'           => 'right-sidebar',
-        'sanitize_callback' => 'mokshya_sanitize_select',
-    ));
-
     // Blog Layout
     $wp_customize->add_setting('mokshya_blog_layout', array(
         'default'           => 'grid',

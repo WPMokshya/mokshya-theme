@@ -20,7 +20,10 @@ function mokshya_sanitize_checkbox($checked) {
  * Sanitize select
  */
 function mokshya_sanitize_select($input, $setting) {
-    $choices = $setting->manager->get_control($setting->id)->choices;
+    $control = $setting->manager->get_control($setting->id);
+    $choices = ($control && is_array($control->choices)) ? $control->choices : array();
+    $input   = sanitize_key($input);
+
     return (array_key_exists($input, $choices) ? $input : $setting->default);
 }
 

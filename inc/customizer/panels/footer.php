@@ -18,7 +18,7 @@ function mokshya_register_footer_settings($wp_customize)
     ));
 
     $wp_customize->add_setting('mokshya_footer_bg_color', array(
-        'default'           => '#23282d',
+        'default'           => '#fafafa',
         'sanitize_callback' => 'sanitize_hex_color',
         'transport'         => 'postMessage',
     ));

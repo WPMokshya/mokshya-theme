@@ -7,7 +7,7 @@ Author URI: https://sakarshrestha.com.np/
 Description: A free, lightweight, and customizable WordPress theme.
 Version: 1.0.0
 Requires at least: 6.6
-Tested up to: 6.8
+Tested up to: 7.1
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -531,6 +531,89 @@ main:focus {
   top: 5px;
   width: auto;
   z-index: 100000;
+}
+
+.alignleft {
+  float: left;
+  margin: 0.375em 1.5em 1em 0;
+}
+
+.alignright {
+  float: right;
+  margin: 0.375em 0 1em 1.5em;
+}
+
+.aligncenter {
+  display: block;
+  clear: both;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.alignnone {
+  margin-bottom: 1em;
+}
+
+.wp-caption {
+  max-width: 100%;
+  margin-bottom: 1.5em;
+}
+.wp-caption img[class*=wp-image-] {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.wp-caption-text,
+.gallery-caption {
+  margin: 0.5em 0 0;
+  font-size: 0.875rem;
+  color: #6b6b6b;
+  text-align: center;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1em;
+  margin-bottom: 1.5em;
+}
+.gallery.gallery-columns-1 {
+  grid-template-columns: repeat(1, 1fr);
+}
+.gallery.gallery-columns-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.gallery.gallery-columns-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.gallery.gallery-columns-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.gallery.gallery-columns-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+.gallery.gallery-columns-6 {
+  grid-template-columns: repeat(6, 1fr);
+}
+.gallery.gallery-columns-7 {
+  grid-template-columns: repeat(7, 1fr);
+}
+.gallery.gallery-columns-8 {
+  grid-template-columns: repeat(8, 1fr);
+}
+.gallery.gallery-columns-9 {
+  grid-template-columns: repeat(9, 1fr);
+}
+
+.gallery-item {
+  margin: 0;
+}
+
+.sticky {
+  display: block;
 }
 
 @media (prefers-reduced-motion: no-preference) {

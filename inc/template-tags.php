@@ -79,7 +79,6 @@ function mokshya_posted_on()
 {
     $time_string = '<time class="entry-date published updated" datetime="%1$s">%2$s</time>';
 
-    /* translators: %1$s is the post date in ISO 8601 format, and %2$s is the localized post date. */
     $time_string = sprintf(
         $time_string,
         esc_attr(get_the_date(DATE_W3C)),
@@ -94,7 +93,6 @@ function mokshya_posted_on()
  */
 function mokshya_posted_by()
 {
-    /* translators: %1$s is the author's URL, and %2$s is the author's display name. */
     printf(
         '<span class="author vcard"><a href="%1$s">%2$s</a></span>',
         esc_url(get_author_posts_url(get_the_author_meta('ID'))),
@@ -117,7 +115,6 @@ function mokshya_posted_on_relative()
         $label = get_the_date();
     }
 
-    /* translators: %1$s is the post date in ISO 8601 format, and %2$s is the localized relative date. */
     printf(
         '<time class="entry-date published updated" datetime="%1$s">%2$s</time>',
         esc_attr(get_the_date(DATE_W3C)),

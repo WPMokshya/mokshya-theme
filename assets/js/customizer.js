@@ -40,7 +40,7 @@
     // Footer Background Color
     wp.customize('mokshya_footer_bg_color', function(value) {
         value.bind(function(to) {
-            $('footer').css('background-color', to);
+            $('footer.site-footer').css('background-color', to);
         });
     });
 

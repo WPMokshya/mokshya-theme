@@ -242,7 +242,7 @@ class Mokshya_Social_Walker extends Walker_Nav_Menu
 function mokshya_enqueue_scripts()
 {
     // Main Stylesheet
-    wp_enqueue_style('mokshya-style', get_stylesheet_uri(), array(), filemtime(get_stylesheet_directory() . '/style.css'));
+    wp_enqueue_style('mokshya-style', MOKSHYA_THEME_URI . '/style.css', array(), MOKSHYA_VERSION);
 
     // Main JavaScript
     wp_enqueue_script('mokshya-main', MOKSHYA_THEME_URI . '/assets/js/main.js', array(), MOKSHYA_VERSION, true);

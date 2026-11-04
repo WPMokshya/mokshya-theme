@@ -67,7 +67,11 @@ add_filter('body_class', 'mokshya_body_classes');
  * Custom excerpt length
  */
 function mokshya_excerpt_length($length) {
-    return get_theme_mod('mokshya_excerpt_length', 30);
+    if (is_admin()) {
+        return $length;
+    }
+
+    return absint(get_theme_mod('mokshya_excerpt_length', 30));
 }
 add_filter('excerpt_length', 'mokshya_excerpt_length');
 
@@ -75,7 +79,11 @@ add_filter('excerpt_length', 'mokshya_excerpt_length');
  * Custom excerpt more
  */
 function mokshya_excerpt_more($more) {
-    return '...';
+    if (is_admin()) {
+        return $more;
+    }
+
+    return '&hellip;';
 }
 add_filter('excerpt_more', 'mokshya_excerpt_more');
 
